@@ -1,0 +1,18 @@
+Mi Legislación — app instalable (PWA)
+
+Contenido: index.html (la app), lex-data.json (los 1.282 artículos), manifest.webmanifest
+(nombre e icono), sw.js (funcionamiento sin conexión) e icons/.
+
+Para publicarla gratis en GitHub Pages:
+1. GitHub Desktop: File > New repository… > nombre "mi-legislacion" > Create repository.
+2. Copia todos estos archivos dentro de la carpeta del repositorio.
+3. Commit to main > Publish repository (puede ser público: solo contiene texto del BOE;
+   tus subrayados y favoritos se guardan en tu móvil, no aquí).
+4. En github.com, abre el repositorio > Settings > Pages > Branch: main / (root) > Save.
+5. A los 1-2 minutos estará en https://TU-USUARIO.github.io/mi-legislacion/
+
+Para instalarla en el móvil: abre esa dirección en Chrome > menú ⋮ > "Instalar aplicación"
+(o "Añadir a pantalla de inicio").
+
+Si algún día cambias un archivo, sube la versión en sw.js (mileg-v1 -> mileg-v2) para que
+el móvil descargue la nueva.
