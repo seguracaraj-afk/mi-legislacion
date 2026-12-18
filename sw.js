@@ -1,6 +1,6 @@
 // Guarda la app y la legislación en el móvil para que funcione sin conexión.
 // Al cambiar cualquier archivo, sube la versión para que los móviles descarguen la nueva.
-const VERSION = 'mileg-v1';
+const VERSION = 'mileg-v2';
 const FILES = ['./', './index.html', './lex-data.json', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 
