@@ -1,18 +1,34 @@
-Mi Legislación — app instalable (PWA)
+Mi Legislación — app instalable (PWA) para preparar la oposición a Agentes de la Hacienda Pública
 
-Contenido: index.html (la app), lex-data.json (los 1.282 artículos), manifest.webmanifest
-(nombre e icono), sw.js (funcionamiento sin conexión) e icons/.
+Contenido
+- index.html ............ la app.
+- lex-data.json ......... texto consolidado del BOE de las 7 normas principales (1.282 artículos):
+                          CE, Ley 39/2015, LGT, RGAT, RGR, Ley del IVA y Ley del IRPF.
+- lex-comp.json ......... legislación complementaria (546 artículos de 47 normas: Ley 40/2015, TREBEP,
+                          TUE/TFUE, igualdad, Impuesto sobre Sociedades, Código Aduanero de la Unión…).
+- hl-data.json, hl-comp.json  subrayado estratégico (se aplica solo si el texto del artículo coincide).
+- cx/ ................... «Conceptos importantes»: esquemas, tablas, flujos y ejemplos
+                          (7 normas principales + legislación complementaria).
+- img/ .................. imágenes oficiales del BOE (fórmula del art. 95 ter.3.b de la Ley del IRPF).
+- manifest.webmanifest, icons/  nombre e iconos de la app instalada.
+- sw.js ................. funcionamiento sin conexión.
+- «Nueva carpeta» ....... copia antigua de una versión anterior; la app no la usa.
 
-Para publicarla gratis en GitHub Pages:
-1. GitHub Desktop: File > New repository… > nombre "mi-legislacion" > Create repository.
-2. Copia todos estos archivos dentro de la carpeta del repositorio.
-3. Commit to main > Publish repository (puede ser público: solo contiene texto del BOE;
-   tus subrayados y favoritos se guardan en tu móvil, no aquí).
-4. En github.com, abre el repositorio > Settings > Pages > Branch: main / (root) > Save.
-5. A los 1-2 minutos estará en https://TU-USUARIO.github.io/mi-legislacion/
+Tus datos
+Favoritos, subrayados, anotaciones, progreso y plan de audios se guardan en el navegador de tu móvil
+(localStorage), no en este repositorio. Actualizar la app no los borra.
 
-Para instalarla en el móvil: abre esa dirección en Chrome > menú ⋮ > "Instalar aplicación"
-(o "Añadir a pantalla de inicio").
+Publicación (GitHub Pages)
+La app se sirve desde la rama main (Settings > Pages > Branch: main / (root)).
+Dirección: https://seguracaraj-afk.github.io/mi-legislacion/
 
-Si algún día cambias un archivo, sube la versión en sw.js (mileg-v1 -> mileg-v2) para que
-el móvil descargue la nueva.
+Instalar en el móvil
+Abre esa dirección en Chrome > menú ⋮ > «Instalar aplicación» (o «Añadir a pantalla de inicio»).
+
+Actualizar
+Cuando cambie cualquier archivo, sube la versión en sw.js (por ejemplo mileg-v3 -> mileg-v4).
+El móvil descarga la nueva versión al abrir la app con conexión; a veces hace falta cerrarla y abrirla
+una segunda vez.
+
+Versión anterior
+La versión publicada hasta el 24/12/2026 se conserva en la rama «copia-version-2026-12-18».
