@@ -1327,7 +1327,8 @@ function cxList(L, d) {
   return out + '<p class="cx-empty" id="cxnone" hidden>No hay materiales con ese filtro.</p>' + cxFootList(L, d);
 }
 function cxFootList(L, d) {
-  return '<div class="cx-foot">Materiales elaborados a partir del texto consolidado del BOE incluido en esta app (' + esc(L.ref) + ', última modificación: ' + esc(L.upd) + '). ' +
+  const src = L.virt ? 'de los textos oficiales del BOE y de EUR-Lex incluidos en esta app (' + esc(L.ref) + ', contrastados el ' + esc(String(L.upd).split('-').reverse().join('/')) + ')' : 'del texto consolidado del BOE incluido en esta app (' + esc(L.ref) + ', última modificación: ' + esc(L.upd) + ')';
+  return '<div class="cx-foot">Materiales elaborados a partir ' + src + '. ' +
     'Las citas marcadas como <b>Texto literal</b> reproducen el artículo sin cambios; el resto es <b>síntesis jurídica</b> y, ante cualquier duda, manda el artículo.</div>';
 }
 function cxApply() {
