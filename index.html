@@ -1472,18 +1472,18 @@ addEventListener('claude:export', e => {
 });
 
 
-/* ---------- plan de audios: 1 h CE + Ley 39 y 3 h bloque 3, recalculado con lo que vas marcando ---------- */
+/* ---------- plan de audios: vueltas de 14 días (lunes a domingo), con pendientes para recuperar por la tarde ---------- */
 // AU: [norma, art. inicial, art. final, segundos, archivo] (duración medida de cada audio)
 const AU = [["CE",1,10,1551,"1_A_10_CE.m4a"],["CE",11,20,1471,"Artículos_11_al_20_de_la_Constitución.m4a"],["CE",21,30,1575,"Artículos_21_al_30_de_la_Constitución.m4a"],["CE",31,40,1321,"Artículos_31_al_40_para_Hacienda.m4a"],["CE",41,50,1493,"Artículos_41_al_50_de_la_Constitución.m4a"],["CE",51,60,1648,"Artículos_51_al_60_de_la_Constitución.m4a"],["CE",61,70,1782,"Artículos_61_al_70_de_la_Constitución.m4a"],["CE",71,80,1173,"Artículos_71_al_80_de_la_Constitución.m4a"],["CE",81,90,1584,"81_a_90_CE.m4a"],["CE",91,100,1473,"Artículos_91_al_100_de_la_Constitución.m4a"],["CE",101,110,1094,"Artículos_101_al_110_de_la_Constitución.m4a"],["CE",111,120,1535,"Artículos_111_a_120_de_la_Constitución.m4a"],["CE",121,130,1438,"Artículos_121_a_130_de_la_Constitución.m4a"],["CE",131,140,1270,"Artículos_131_al_140_de_la_Constitución.m4a"],["CE",141,150,1602,"Trampas_de_los_artículos_141_a_150.m4a"],["CE",151,160,1532,"Artículos_151_a_160_para_Hacienda.m4a"],["CE",161,169,1298,"Artículos_161_al_169_a_examen.m4a"],["L39",1,10,1778,"Artículos_1_al_10_de_la_Ley_39_2015 (1).m4a"],["L39",11,20,1791,"Ley_39_2015_del_artículo_11_al_20.m4a"],["L39",21,30,1402,"21_a_30_39.m4a"],["L39",31,40,1505,"31_a_40_39.m4a"],["L39",41,50,1690,"41_a_50_39.m4a"],["L39",51,60,1585,"Artículos_51_a_60_de_la_Ley_39_2015.m4a"],["L39",61,70,1598,"61_a_70_39.m4a"],["L39",71,80,1083,"71_a_80_39.m4a"],["L39",81,90,1735,"81_a_90_39.m4a"],["L39",91,100,1088,"91_a_100_39.m4a"],["L39",101,110,1116,"101_a_110_39.m4a"],["L39",111,120,1632,"111_a_120_39.m4a"],["L39",121,133,1761,"121_A_133_39.m4a"],["LGT",1,10,1536,"Artículos_1_a_10_de_la_LGT.m4a"],["LGT",11,20,1423,"Artículos_11_a_20_de_la_LGT.m4a"],["LGT",21,30,1553,"Artículos_21_al_30_de_la_LGT.m4a"],["LGT",31,40,1304,"Artículos_31_al_40_de_la_LGT.m4a"],["LGT",41,50,1686,"Artículos_41_a_50_de_la_LGT.m4a"],["LGT",51,60,1501,"Artículos_51_a_60_de_la_LGT.m4a"],["LGT",61,70,1355,"Artículos_61_a_70_de_la_LGT.m4a"],["LGT",71,80,1060,"Artículos_71_a_80_de_la_LGT.m4a"],["LGT",81,90,1138,"Artículos_81_al_90_de_la_LGT.m4a"],["LGT",91,100,1577,"Articulos_91_a_100_de_la_LGT.m4a"],["LGT",101,110,1317,"Artículos_101_a_110_de_la_LGT.m4a"],["LGT",111,120,1411,"Artículos_111_al_120_de_la_LGT.m4a"],["LGT",121,130,986,"Artículos_121_a_130_de_la_LGT.m4a"],["LGT",131,140,1651,"Artículos_131_a_140_de_la_LGT.m4a"],["LGT",141,150,1650,"Articulos_141_a_150_de_la_LGT.m4a"],["LGT",151,160,1885,"Artículos_151_al_160_de_la_LGT.m4a"],["LGT",161,170,1267,"Articulos_161_a_170_de_la_LGT.m4a"],["LGT",171,180,1790,"Articulos_de_171_a_180_de_la_LGT.m4a"],["LGT",181,190,1432,"Articulos_de_181_a_190_de_la_LGT.m4a"],["LGT",191,200,1148,"Artículos_de_191_a_200_de_la_LGT.m4a"],["LGT",201,210,2094,"Articulos_de_201_a_210_de_la_LGT.m4a"],["LGT",211,220,1356,"Artículos_de_211_a_220_de_la_LGT.m4a"],["LGT",221,230,2136,"Artículos_221_a_230_de_la_LGT.m4a"],["LGT",231,240,1581,"Artículos_231_al_240_de_la_LGT.m4a"],["LGT",241,250,1164,"Articulo_241_a_250_de_la_LGT.m4a"],["LGT",251,260,2036,"Articulos_251_al_260_LGT.m4a"],["RGAT",1,10,1316,"Artículos_1_a_10_ter_del_RGAT.m4a"],["RGAT",11,20,1812,"Artículos_11_al_20_del_RGAT.m4a"],["RGAT",21,30,1540,"Articulos_21_al_30_RGAT.m4a"],["RGAT",31,40,1607,"Artículos_31_al_40_del_RGAT.m4a"],["RGAT",41,50,1908,"Artículos_41_a_50_ter_del_RGAT.m4a"],["RGAT",51,60,2066,"Artículos_51_al_60_del_RGAT.m4a"],["RGAT",61,70,1440,"Artículos_61_al_70_del_RGAT.m4a"],["RGAT",71,80,1413,"71_a_80_RGAT.m4a"],["RGAT",81,90,1482,"Los_artículos_81_al_90_del_RGAT.m4a"],["RGAT",91,100,1409,"Articulos_91_al_100_RGAT.m4a"],["RGAT",101,110,1343,"Artículos_101_al_110_del_RGAT.m4a"],["RGAT",111,120,1172,"111_a_120_RGAT.m4a"],["RGAT",121,130,1332,"Articulos_121_a_130_RGAT.m4a"],["RGAT",131,140,1172,"Articulos_131_a_140_RGAT.m4a"],["RGAT",141,150,1219,"141_a_150_RGAT.m4a"],["RGAT",151,160,1786,"151_a_160_RGAT.m4a"],["RGAT",161,170,2059,"Los_artículos_161_al_170_del_RGAT.m4a"],["RGAT",171,180,978,"171_a_180_RGAT.m4a"],["RGAT",181,190,1862,"181_a_190_RGAT.m4a"],["RGAT",191,200,1440,"191_a_200_RGAT.m4a"],["RGAT",201,208,1665,"201_a_208_RGAT.m4a"],["RGR",1,10,1478,"1_a_10_RGR.m4a"],["RGR",11,20,1078,"Artículos_11_al_20_del_RGR.m4a"],["RGR",21,31,1372,"Artículos_21_al_31_del_RGR.m4a"],["RGR",31,40,1558,"31_a_40_RGR.m4a"],["RGR",41,50,1918,"Artículos_41_a_50_del_RGR.m4a"],["RGR",51,60,1870,"51_a_60_RGR.m4a"],["RGR",61,70,1542,"61_A_70_RGR.m4a"],["RGR",71,80,957,"71_a_80_RGR.m4a"],["RGR",81,90,1821,"81_a_90_RGR.m4a"],["RGR",91,100,1298,"91_a_100_RGR.m4a"],["RGR",101,110,1267,"101_a_110_RGR.m4a"],["RGR",111,120,908,"111_A_120_RGR.m4a"],["RGR",121,129,1952,"Artículos_121_a_129_del_RGR.m4a"],["IRPF",1,10,1193,"1_A_10_IRPF.m4a"],["IRPF",11,20,1424,"Artículos_11_al_20_del_IRPF.m4a"],["IRPF",21,30,1897,"21_A_30_IRPF.m4a"],["IRPF",31,40,2180,"31_A_40_IRPF.m4a"],["IRPF",41,50,1170,"41_A_50_IRPF.m4a"],["IRPF",51,60,1104,"51_A_60_IRPF.m4a"],["IRPF",61,70,1398,"61_A_70_IRPF.m4a"],["IRPF",71,80,1335,"71__A_80_IRPF.m4a"],["IRPF",81,90,1591,"81__A_90_IRPF.m4a"],["IRPF",91,100,1468,"Artículos_91_al_100_del_IRPF.m4a"],["IRPF",101,108,1335,"Artículos_101_al_108_del_IRPF.m4a"],["IVA",1,10,1342,"Artículos_1_al_10_de_la_LIVA.m4a"],["IVA",11,20,1555,"11_al_20_IVA.m4a"],["IVA",21,30,1302,"21_al_30_IVA.m4a"],["IVA",31,40,1598,"31_A_40_IVA.m4a"],["IVA",41,50,1846,"41__a_50_IVA.m4a"],["IVA",51,60,1604,"51_al_60_IVA.m4a"],["IVA",61,70,1882,"61__A_70_IVA.m4a"],["IVA",71,80,1249,"71_A_80_IVA.m4a"],["IVA",81,90,1497,"81_A_90_IVA.m4a"],["IVA",91,100,1476,"91__A_100_IVA.m4a"],["IVA",101,110,1682,"101_A_110_IVA.m4a"],["IVA",111,120,1820,"111_A_120_IVA.m4a"],["IVA",121,130,2082,"121_a_130_IVA.m4a"],["IVA",131,140,1700,"131_A_140_IVA.m4a"],["IVA",141,150,1559,"141_A_150_IVA.m4a"],["IVA",151,160,1317,"151_a_160_IVA.m4a"],["IVA",161,171,1658,"161_A_171_IVA.m4a"]];
-const TRK = { A: ['CE', 'L39'], B: ['LGT', 'RGAT', 'RGR', 'IRPF', 'IVA'] };
-const TNAME = { A: 'CE y Ley 39', B: 'Bloque 3' };
-const SEQ = { A: [], B: [] };
-AU.forEach((a, i) => { for (const t in TRK) if (TRK[t].includes(a[0])) SEQ[t].push(i); });
-SEQ.A.sort((x, y) => TRK.A.indexOf(AU[x][0]) - TRK.A.indexOf(AU[y][0]) || AU[x][1] - AU[y][1]);
-SEQ.B.sort((x, y) => TRK.B.indexOf(AU[x][0]) - TRK.B.indexOf(AU[y][0]) || AU[x][1] - AU[y][1]);
-const plan = Object.assign({ start: '2026-12-21', end: '2027-02-28', mA: 60, mB: 180, off: ['2026-12-27', '2027-01-03'], done: { A: {}, B: {} } }, st.get('plan', {}));
-const savePlan = () => st.set('plan', plan);
+// Plan de vueltas de 14 días (lunes a domingo): cada día, los artículos de CE, Ley 39, LGT + RGAT + RGR e IVA + IRPF
+// divididos entre 14, con los audios que les corresponden. Lo no escuchado queda pendiente para recuperarlo por la tarde.
+const TRK = { CE: ['CE'], L39: ['L39'], B3: ['LGT', 'RGAT', 'RGR'], B4: ['IVA', 'IRPF'] };
+const TNAME = { CE: 'CE', L39: 'Ley 39/2015', B3: 'LGT + RGAT + RGR', B4: 'IVA + IRPF' };
+const NDAYS = 14;
 const LBL = { CE: 'CE', L39: 'Ley 39', LGT: 'LGT', RGAT: 'RGAT', RGR: 'RGR', IRPF: 'IRPF', IVA: 'IVA' };
+// el plan anterior (21 dic – 28 feb) sigue guardado en «plan»; el de vueltas de 14 días, en «plan14»
+const plan = Object.assign({ start: '2026-12-28', laps: 5, off: ['2027-01-03'], done: {} }, st.get('plan14', {}));
+const savePlan = () => st.set('plan14', plan);
 const DN = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MN = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -1491,200 +1491,195 @@ const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ymd
 const fd = s => { const d = pd(s); return DN[d.getDay()] + ' ' + d.getDate() + ' ' + MN[d.getMonth()]; };
 const fm = sec => { const m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' min' : ''); };
 const ord = v => v + '.ª';
-let ARTS = null;   // artículos de cada audio (incluye los bis y ter) e índice del primero
-function arts(i) {
+const today = () => ymd(new Date());
+const endDate = () => addD(plan.start, plan.laps * NDAYS - 1);
+const isOff = s => plan.off.includes(s);
+
+// Reparto fijo de los 14 días, calculado con los artículos de la app.
+// Cada audio va al día con más artículos suyos; un día sin audio propio toma el del día siguiente si cubre la mayoría
+// de sus artículos (ese día siguiente queda como repaso), y si no, queda como día de repaso.
+let SCHED = null;
+function sched() {
+  if (SCHED) return SCHED;
+  SCHED = {};
+  for (const t in TRK) {
+    const list = TRK[t].flatMap(law => LAW[law].arts.map(a => ({ law, a })));
+    const q = Math.floor(list.length / NDAYS), r = list.length % NDAYS, days = [];
+    let p = 0;
+    for (let d = 0; d < NDAYS; d++) { const k = q + (d < r ? 1 : 0); days.push(list.slice(p, p + k)); p += k; }
+    const audioOf = (law, l) => { const n = parseInt(l, 10); return AU.findIndex(x => x[0] === law && n >= x[1] && n <= x[2]); };
+    const cnt = {};
+    days.forEach((ch, d) => ch.forEach(({ law, a }) => { const i = audioOf(law, a.l); if (i < 0) return; (cnt[i] = cnt[i] || {})[d] = (cnt[i][d] || 0) + 1; }));
+    const asg = {};
+    for (const i in cnt) { let best = -1; for (const d in cnt[i]) if (best < 0 || cnt[i][d] > cnt[i][best]) best = +d; asg[i] = best; }
+    const out = days.map((ch, d) => ({ d, arts: ch, au: [], rep: [] }));
+    const order = Object.keys(asg).map(Number).sort((x, y) => TRK[t].indexOf(AU[x][0]) - TRK[t].indexOf(AU[y][0]) || AU[x][1] - AU[y][1]);
+    for (const i of order) out[asg[i]].au.push(i);
+    out.forEach((o, d) => {
+      if (o.au.length || !o.arts.length) return;
+      const cov = {};
+      o.arts.forEach(({ law, a }) => { const i = audioOf(law, a.l); cov[i] = (cov[i] || 0) + 1; });
+      const top = +Object.keys(cov).sort((x, y) => cov[y] - cov[x])[0];
+      if (asg[top] === d + 1) {   // lo adelanto; el día siguiente lo repasa
+        out[d + 1].au = out[d + 1].au.filter(x => x !== top); if (out[d + 1].au.length) out[d + 1].rep.push(top); o.au.push(top); asg[top] = d;
+      } else o.rep.push(top);
+    });
+    SCHED[t] = out;
+  }
+  return SCHED;
+}
+const artRange = arts => {   // «LGT 1–46 · RGAT 1–1»
+  const g = [];
+  for (const { law, a } of arts) { const l = g[g.length - 1]; if (l && l.law === law) l.b = a.l; else g.push({ law, a: a.l, b: a.l }); }
+  return g.map(x => LBL[x.law] + ' ' + x.a + (x.b !== x.a ? '–' + x.b : '')).join(' · ');
+};
+const auTxt = i => LBL[AU[i][0]] + ' ' + AU[i][1] + '–' + AU[i][2];
+const key = (v, i) => v + '|' + i;
+
+// fecha de cada día del plan (vuelta v, día d); los días libres pasan su trabajo al día de estudio anterior
+const slotDate = (v, d) => addD(plan.start, (v - 1) * NDAYS + d);
+function workDate(s) { let x = s; for (let g = 0; g < 14 && isOff(x) && x > plan.start; g++) x = addD(x, -1); return x; }
+function slotOf(s) { const n = Math.round((pd(s) - pd(plan.start)) / 864e5); if (n < 0 || n >= plan.laps * NDAYS) return null; return { v: Math.floor(n / NDAYS) + 1, d: n % NDAYS }; }
+// lo que toca en una fecha: su propio día del plan y los días libres que se pasan a ella
+function itemsOn(s) {
+  const S = sched(), slots = [];
+  if (isOff(s)) return { off: true, slots, items: [] };
+  for (let x = s, g = 0; g < 14; g++, x = addD(x, 1)) {
+    if (x !== s && !isOff(x)) break;
+    const sl = slotOf(x); if (sl) slots.push(sl);
+  }
+  const items = [];
+  for (const sl of slots) for (const t in TRK) for (const i of S[t][sl.d].au) items.push({ t, v: sl.v, d: sl.d, i, sec: AU[i][3], done: !!plan.done[key(sl.v, i)] });
+  return { off: false, slots, items };
+}
+// audios de días anteriores a hoy que siguen sin marcar
+function pending() {
+  const tdy = today(), out = [], S = sched();
+  for (let v = 1; v <= plan.laps; v++) for (let d = 0; d < NDAYS; d++) {
+    if (workDate(slotDate(v, d)) >= tdy) return out;
+    for (const t in TRK) for (const i of S[t][d].au) if (!plan.done[key(v, i)]) out.push({ t, v, d, i, sec: AU[i][3], done: false, late: true });
+  }
+  return out;
+}
+const lapAudios = () => { const S = sched(); let n = 0; for (const t in TRK) for (const o of S[t]) n += o.au.length; return n; };
+const lapSec = () => { const S = sched(); let s = 0; for (const t in TRK) for (const o of S[t]) for (const i of o.au) s += AU[i][3]; return s; };
+const doneIn = v => Object.keys(plan.done).filter(k => +k.split('|')[0] === v).length;
+const doneSec = () => Object.keys(plan.done).reduce((s, k) => s + AU[+k.split('|')[1]][3], 0);
+const phase = () => { const t = today(); return t < plan.start ? 'antes' : t > endDate() ? 'simulacros' : 'vueltas'; };
+let ARTS = null;
+function arts(i) {   // artículos de cada audio (incluye los bis y ter) e índice del primero
   if (!ARTS) ARTS = AU.map(([law, a, b]) => {
     const L = LAW[law], list = L ? L.arts.filter(x => { const n = parseInt(x.l, 10); return n >= a && n <= b; }) : [];
     return { n: list.length, i: list.length ? list[0].i : 0 };
   });
   return ARTS[i];
 }
-const itemOf = (t, k) => { const s = SEQ[t]; return { t, k, v: Math.floor(k / s.length) + 1, i: s[k % s.length], sec: AU[s[k % s.length]][3] }; };
-const today = () => ymd(new Date());
-const isOff = s => plan.off.includes(s);
-
-// Reparte los audios pendientes día a día: un audio entra si al menos la mitad cabe en el tiempo del día
-function project(untilEnd, extraV) {
-  const tdy = today(), first = tdy > plan.start ? tdy : plan.start;
-  const st0 = {}, days = [];
-  for (const t in TRK) {
-    const doneK = Object.keys(plan.done[t]).map(Number).sort((a, b) => a - b);
-    st0[t] = { k: 0, done: new Set(doneK), maxDone: doneK.length ? doneK[doneK.length - 1] : -1 };
-  }
-  const nextK = t => { const s = st0[t]; while (s.done.has(s.k)) s.k++; return s.k; };
-  const goalV = Math.max(5, extraV || 0);
-  let d = first;
-  for (let guard = 0; guard < 400; guard++, d = addD(d, 1)) {
-    const day = { d, off: isOff(d), tr: { A: [], B: [] }, today: d === tdy };
-    if (!day.off) for (const t in TRK) {
-      const M = plan['m' + t] * 60, s = st0[t];
-      s.bud = (s.bud || 0) + M;   // los minutos que sobran o faltan un día se arrastran al siguiente
-      if (d === tdy) for (const k of [...s.done].sort((a, b) => a - b)) if (plan.done[t][k] === tdy) { const it = itemOf(t, k); it.done = true; day.tr[t].push(it); s.used = (s.used || 0) + it.sec; }
-      if (M > 0) for (;;) {
-        const it = itemOf(t, nextK(t));
-        if ((s.used || 0) + it.sec / 2 > s.bud) break;
-        day.tr[t].push(it); s.used = (s.used || 0) + it.sec; s.done.add(it.k); it.plan = true;
-      }
-    }
-    days.push(day);
-    const reached = t => { const n = SEQ[t].length; let k = 0; while (st0[t].done.has(k)) k++; return k >= goalV * n; };
-    if (d >= (untilEnd || plan.end) && reached('A') && reached('B')) break;
-  }
-  return days;
-}
-// cuándo termina cada vuelta (fecha del último audio de esa vuelta, hecho o previsto)
-function vueltas(days) {
-  const fin = { A: {}, B: {} };
-  for (const t in TRK) {
-    const n = SEQ[t].length;
-    for (const k in plan.done[t]) { const v = Math.floor(k / n) + 1; if (+k % n === n - 1) fin[t][v] = plan.done[t][k]; }
-    for (const day of days) for (const it of day.tr[t]) if (it.k % n === n - 1 && !it.done) fin[t][it.v] = day.d;
-  }
-  const out = [];
-  for (let v = 1; v <= 8; v++) {
-    if (!fin.A[v] && !fin.B[v]) break;
-    out.push({ v, a: fin.A[v], b: fin.B[v], d: [fin.A[v], fin.B[v]].filter(Boolean).sort().pop(), full: !!(fin.A[v] && fin.B[v]) });
-  }
-  return out;
-}
-// el plan original (sin retrasos) para saber si vas al día
-function expectedUntil(day) {
-  const out = { A: 0, B: 0 };
-  const ptr = { A: 0, B: 0 }, bud = { A: 0, B: 0 }, used = { A: 0, B: 0 };
-  for (let d = plan.start; d < day; d = addD(d, 1)) {
-    if (isOff(d)) continue;
-    for (const t in TRK) {
-      const M = plan['m' + t] * 60; bud[t] += M;
-      if (M > 0) for (;;) { const it = itemOf(t, ptr[t]); if (used[t] + it.sec / 2 > bud[t]) break; used[t] += it.sec; ptr[t]++; }
-      out[t] = ptr[t];
-    }
-  }
-  return out;
-}
-const doneCount = t => Object.keys(plan.done[t]).length;
-const doneSec = t => Object.keys(plan.done[t]).reduce((s, k) => s + itemOf(t, +k).sec, 0);
-const vueltasAt = (days, endD) => {
-  const r = {};
-  for (const t in TRK) {
-    const n = SEQ[t].length, set = new Set(Object.keys(plan.done[t]).map(Number));
-    for (const day of days) if (day.d <= endD) for (const it of day.tr[t]) set.add(it.k);
-    let k = 0; while (set.has(k)) k++;
-    r[t] = { full: Math.floor(k / n), part: k % n, n };
-  }
-  return r;
-};
-function groupLabel(items) {   // "CE 1–20 · Ley 39 1–10"
-  const g = [];
-  for (const it of items) {
-    const [law, a, b] = AU[it.i], l = g[g.length - 1];
-    if (l && l.law === law && l.v === it.v && l.b + 1 >= a) { l.b = b; l.n += arts(it.i).n; }
-    else g.push({ law, a, b, v: it.v, n: arts(it.i).n });
-  }
-  return g;
-}
-const gTxt = g => g.map(x => LBL[x.law] + ' ' + x.a + '–' + x.b).join(' · ');
-const artTxt = items => { const n = items.reduce((s, it) => s + arts(it.i).n, 0); return n === 1 ? '1 artículo' : n + ' artículos'; };
-
-function behindTxt() {
-  const tdy = today();
-  if (tdy <= plan.start) return null;
-  const exp = expectedUntil(tdy), parts = [];
-  let late = false;
-  for (const t in TRK) {
-    const diff = doneCount(t) - exp[t];
-    if (diff < 0) { late = true; parts.push(TNAME[t] + ': ' + (-diff) + (diff === -1 ? ' audio' : ' audios') + ' por detrás'); }
-    else if (diff > 0) parts.push(TNAME[t] + ': ' + diff + (diff === 1 ? ' audio' : ' audios') + ' por delante');
-  }
-  return { late, txt: parts.length ? parts.join(' · ') + '.' : 'Vas al día con el plan.' };
-}
 
 function renderPlanCard() {
   const b = $('#plan');
   if (!b) return;
-  const days = project(), d0 = days.find(x => !x.off) || days[0];
-  const items = [...d0.tr.A, ...d0.tr.B], hechos = items.filter(x => x.done).length;
-  const vs = vueltas(days), v5 = vs.find(x => x.v === 5);
-  const bt = behindTxt();
-  b.innerHTML = '<small><span>Audios ' + (d0.today ? 'de hoy' : 'del ' + fd(d0.d)) + '</span><em>' + hechos + ' de ' + items.length + '</em></small>' +
-    '<b>' + esc(gTxt(groupLabel(d0.tr.A))) + '<br>' + esc(gTxt(groupLabel(d0.tr.B))) + '</b>' +
-    '<i>' + esc(fm(items.reduce((s, x) => s + x.sec, 0)) + ' · ' + artTxt(items) + (v5 ? ' · 5.ª vuelta: ' + fd(v5.d) : '') + (bt && bt.late ? ' · vas con retraso' : '')) + '</i>' +
-    '<div class="pg"><span style="width:' + (items.length ? hechos / items.length * 100 : 0).toFixed(1) + '%"></span></div>';
+  const ph = phase(), tdy = today();
+  if (ph === 'simulacros') {
+    b.innerHTML = '<small><span>Fase de simulacros</span><em>desde el ' + esc(fd(addD(endDate(), 1))) + '</em></small><b>2 simulacros de 80 preguntas cada mañana</b><i>Tiempo real del examen: 1 h 30 min cada uno</i>';
+    b.hidden = false; return;
+  }
+  const pend = ph === 'vueltas' ? pending() : [];
+  if (ph === 'vueltas' && isOff(tdy)) {
+    b.innerHTML = '<small><span>Hoy · día libre</span><em>' + (pend.length ? pend.length + ' pendientes' : 'al día') + '</em></small><b>Su trabajo se hizo el ' + esc(fd(workDate(tdy))) + '</b><i>Mañana sigues con el plan</i>';
+    b.hidden = false; return;
+  }
+  const s = ph === 'antes' ? plan.start : tdy, on = itemsOn(s);
+  const sl = on.slots[0] || slotOf(s), hechos = on.items.filter(x => x.done).length;
+  const lines = Object.keys(TRK).map(t => on.items.filter(x => x.t === t).map(x => auTxt(x.i)).join(' · ')).filter(Boolean);
+  b.innerHTML = '<small><span>' + (s === tdy ? 'Hoy' : esc(fd(s))) + ' · ' + (sl ? ord(sl.v) + ' vuelta, día ' + (sl.d + 1) + (on.slots.length > 1 ? ' y ' + (on.slots[on.slots.length - 1].d + 1) : '') + ' de 14' : '') + '</span><em>' + hechos + ' de ' + on.items.length + '</em></small>' +
+    '<b>' + lines.map(esc).join('<br>') + '</b>' +
+    '<i>' + esc(fm(on.items.reduce((a, x) => a + x.sec, 0)) + (pend.length ? ' · ' + pend.length + (pend.length === 1 ? ' audio pendiente' : ' audios pendientes') + ' para la tarde' : '')) + '</i>' +
+    '<div class="pg"><span style="width:' + (on.items.length ? hechos / on.items.length * 100 : 0).toFixed(1) + '%"></span></div>';
   b.hidden = false;
 }
 
 function auRow(it) {
-  const [law, a, b, sec, file] = AU[it.i], ar = arts(it.i);
-  return '<div class="au"><button class="ck" data-pk="' + it.t + '|' + it.k + '" aria-pressed="' + !!it.done + '" aria-label="' + (it.done ? 'Desmarcar ' : 'Marcar como escuchado ') + esc(LBL[law] + ' ' + a + '–' + b) + '"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>' +
-    '<div class="ai"><b>' + esc(LBL[law] + ' ' + a + '–' + b) + '</b><span>' + fm(sec) + ' · ' + (ar.n === 1 ? '1 artículo' : ar.n + ' artículos') + ' · ' + ord(it.v) + ' vuelta</span><small>' + esc(file) + '</small></div>' +
+  const [law, a, b, sec, file] = AU[it.i], ar = arts(it.i), k = key(it.v, it.i);
+  const when = plan.done[k] ? '<span class="when">Marcado el ' + esc(fd(plan.done[k])) + '</span>' : (it.late ? '<span class="when">Del ' + esc(fd(workDate(slotDate(it.v, it.d)))) + '</span>' : '');
+  return '<div class="au"><button class="ck" data-pk="' + k + '" aria-pressed="' + !!plan.done[k] + '" aria-label="' + (plan.done[k] ? 'Desmarcar ' : 'Marcar como escuchado ') + esc(LBL[law] + ' ' + a + '–' + b) + '"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>' +
+    '<div class="ai"><b>' + esc(LBL[law] + ' ' + a + '–' + b) + '</b><span>' + fm(sec) + ' · ' + (ar.n === 1 ? '1 artículo' : ar.n + ' artículos') + ' · ' + ord(it.v) + ' vuelta</span><small>' + esc(file) + '</small>' + when + '</div>' +
     '<button class="op" data-go="' + law + '|' + ar.i + '">Leer</button></div>';
 }
-function auRowMarked(t, k) {
-  const it = itemOf(t, +k); it.done = true;
-  return auRow(it).replace('</small></div>', '</small><span class="when">Marcado el ' + esc(fd(plan.done[t][k])) + '</span></div>');
+function dayBlock(s, title) {
+  const on = itemsOn(s), S = sched();
+  let h = '<div class="pl-h"><h3>' + title + '</h3><span>' + fm(on.items.reduce((a, x) => a + x.sec, 0)) + '</span></div>';
+  for (const t in TRK) {
+    const its = on.items.filter(x => x.t === t);
+    const art = on.slots.map(sl => artRange(S[t][sl.d].arts)).join(' · ');
+    const rep = on.slots.flatMap(sl => S[t][sl.d].rep);
+    h += '<div class="pl-g"><div class="pl-gt"><b>' + TNAME[t] + '</b><span>' + esc(art) + '</span></div>' +
+      its.map(auRow).join('') + (rep.length ? '<p class="pl-ok">Repaso: ' + esc(rep.map(auTxt).join(' · ')) + (its.length ? '' : ' (sin audio nuevo este día)') + '</p>' : (its.length ? '' : '<p class="pl-ok">Sin audios este día.</p>')) + '</div>';
+  }
+  return h;
 }
 
-let planTab = 'hoy';
 let planUndo = null, planArm = 0;   // copia para deshacer «Borrar todo lo marcado» y confirmación en dos toques
 function planHTML() {
-  const days = project(), d0 = days.find(x => !x.off) || days[0];
-  const vs = vueltas(days), at = vueltasAt(days, plan.end), bt = behindTxt();
-  const v5 = vs.find(x => x.v === 5);
+  const ph = phase(), tdy = today(), END = endDate(), nLap = lapAudios();
+  const cur = ph === 'vueltas' ? slotOf(tdy) : null, pend = ph === 'vueltas' ? pending() : [];
+  const nDone = Object.keys(plan.done).length;
   let h = '<div class="pl-st">' +
-    '<div><span>Vueltas el ' + fd(plan.end) + '</span><b>' + Math.min(at.A.full, at.B.full) + ' completas</b><small>CE y Ley 39: ' + at.A.full + (at.A.part ? ' + ' + at.A.part + '/' + at.A.n : '') + '<br>Bloque 3: ' + at.B.full + (at.B.part ? ' + ' + at.B.part + '/' + at.B.n : '') + ' audios</small></div>' +
-    '<div><span>Terminas la 5.ª vuelta</span><b>' + (v5 && v5.full ? fd(v5.d) : '—') + '</b><small>Escuchados: ' + (doneCount('A') + doneCount('B')) + ' audios<br>' + fm(doneSec('A') + doneSec('B')) + '</small></div></div>';
-  if (bt) h += '<p class="pl-msg' + (bt.late ? ' bad' : '') + '">' + esc(bt.txt) + (bt.late ? ' Lo pendiente pasa a los días siguientes y las vueltas terminan más tarde.' : '') + '</p>';
-  else h += '<p class="pl-msg">Empiezas el ' + fd(plan.start) + '. Marca cada audio al terminarlo: lo que no hagas un día pasa al siguiente y las fechas se recalculan solas.</p>';
-  // hoy
-  h += '<div class="pl-h"><h3>' + (d0.today ? 'Hoy' : 'Primer día') + ' · ' + fd(d0.d) + '</h3><span>' + artTxt([...d0.tr.A, ...d0.tr.B]) + '</span></div>';
-  for (const t in TRK) {
-    const its = d0.tr[t], min = its.reduce((s, x) => s + x.sec, 0);
-    h += '<div class="pl-g"><div class="pl-gt"><b>' + TNAME[t] + '</b><span>' + fm(min) + ' de ' + fm(plan['m' + t] * 60) + '</span></div>' +
-      (its.length ? its.map(auRow).join('') : '<p class="pl-ok">Sin audios este día.</p>');
-    if (d0.today) { const nx = days.slice(1).flatMap(x => x.tr[t])[0]; if (nx) h += '<button class="pl-more" data-extra="' + t + '|' + nx.k + '">+ He escuchado también ' + esc(LBL[AU[nx.i][0]] + ' ' + AU[nx.i][1] + '–' + AU[nx.i][2]) + '</button>'; }
+    '<div><span>' + (cur ? 'Hoy' : ph === 'antes' ? 'Empiezas' : 'Vueltas') + '</span><b>' + (cur ? ord(cur.v) + ' vuelta · día ' + (isOff(tdy) ? (cur.d + 1) + ' (libre)' : itemsOn(tdy).slots.map(x => x.d + 1).join(' y ')) : ph === 'antes' ? fd(plan.start) : 'Terminadas') + '</b><small>' + plan.laps + ' vueltas de 14 días<br>del ' + fd(plan.start) + ' al ' + fd(END) + '</small></div>' +
+    '<div><span>Escuchados</span><b>' + nDone + ' de ' + nLap * plan.laps + '</b><small>' + fm(doneSec()) + ' de ' + fm(lapSec() * plan.laps) + '<br>' + fm(lapSec()) + ' por vuelta</small></div></div>';
+  if (ph === 'simulacros') h += '<p class="pl-msg">Desde el ' + fd(addD(END, 1)) + ', fase de simulacros: 2 simulacros de 80 preguntas cada mañana, con el tiempo real del examen (1 h 30 min cada uno).</p>';
+  else if (pend.length) h += '<p class="pl-msg bad">Tienes ' + pend.length + (pend.length === 1 ? ' audio pendiente' : ' audios pendientes') + ' (' + fm(pend.reduce((a, x) => a + x.sec, 0)) + '). Recupéralos por la tarde: ese día, sin simulacro ni segundo ejercicio.</p>';
+  else if (ph === 'vueltas') h += '<p class="pl-msg">Vas al día. Tarde: de 14 a 16, simulacro de 80 preguntas en 1 hora; de 16 a 20, segundo ejercicio.</p>';
+  else h += '<p class="pl-msg">Empiezas el ' + fd(plan.start) + '. Cada día tiene sus artículos y sus audios; marca cada audio al terminarlo. Lo que no escuches queda pendiente para recuperarlo por la tarde.</p>';
+  if (ph === 'vueltas' && isOff(tdy)) h += '<p class="pl-msg">Hoy es día libre: su trabajo se hace el ' + fd(workDate(tdy)) + '.</p>';
+  else if (ph !== 'simulacros') {
+    const s = ph === 'antes' ? plan.start : tdy, on = itemsOn(s);
+    const tl = (s === tdy ? 'Hoy' : 'Primer día') + ' · ' + fd(s) + (on.slots.length ? ' · día ' + on.slots.map(x => x.d + 1).join(' y ') : '');
+    h += dayBlock(s, tl);
+  }
+  if (pend.length) h += '<div class="pl-h"><h3>Pendientes</h3><span>para recuperar por la tarde</span></div>' +
+    (pend.length > 8 ? '<details class="pl-g pl-mk"><summary>Ver los ' + pend.length + ' audios pendientes</summary>' + pend.map(auRow).join('') + '</details>' : '<div class="pl-g">' + pend.map(auRow).join('') + '</div>');
+  // vueltas
+  h += '<div class="pl-h"><h3>Vueltas</h3><span>' + nLap + ' audios por vuelta</span></div><div class="pl-g" style="padding:2px 8px"><table class="vt">';
+  for (let v = 1; v <= plan.laps; v++) {
+    const a = slotDate(v, 0), b = slotDate(v, NDAYS - 1), n = doneIn(v);
+    h += '<tr class="' + (b < tdy ? 'past' : '') + (b < tdy && n < nLap ? ' late' : '') + '"><td>' + ord(v) + ' vuelta<br><small style="color:var(--muted)">' + fd(a) + ' – ' + fd(b) + '</small></td><td>' + n + ' / ' + nLap + '</td></tr>';
+  }
+  h += '<tr><td>Simulacros<br><small style="color:var(--muted)">desde el ' + fd(addD(END, 1)) + '</small></td><td>2 cada mañana</td></tr></table></div>';
+  // calendario: de hoy hasta el final de la vuelta siguiente
+  const from = ph === 'antes' ? plan.start : tdy, until = (() => { const c = slotOf(from); return c ? slotDate(Math.min(plan.laps, c.v + 1), NDAYS - 1) : END; })();
+  if (ph !== 'simulacros') {
+    h += '<div class="pl-h"><h3>Calendario</h3><span>Toca «Libre» y ese día se hace el día anterior</span></div><div class="pl-g" style="padding:0 6px">';
+    for (let s = from; s <= until; s = addD(s, 1)) {
+      const on = itemsOn(s), sl = slotOf(s), p = fd(s).split(' ');
+      const all = on.items, lines = Object.keys(TRK).map(t => all.filter(x => x.t === t).map(x => auTxt(x.i)).join(' · ')).filter(Boolean);
+      h += '<div class="dy' + (on.off ? ' off' : '') + (sl && sl.d === NDAYS - 1 ? ' end' : '') + '"><div class="d"><b>' + p[0] + ' ' + p[1] + '</b>' + p[2] + '</div>' +
+        (on.off ? '<div class="c">Libre (se hace el ' + esc(fd(workDate(s))) + ')</div><button class="lb" data-off="' + s + '">Quitar</button>'
+          : '<div class="c"><b>' + esc(on.slots.map(x => 'Día ' + (x.d + 1)).join(' + ')) + '</b>' + (on.slots.length > 1 ? '<em>día doble</em>' : '') + (sl && sl.d === NDAYS - 1 ? '<em>fin de la ' + ord(sl.v) + ' vuelta</em>' : '') + '<br>' + lines.map(esc).join('<br>') + '<span>' + fm(all.reduce((a, x) => a + x.sec, 0)) + ' · ' + all.filter(x => x.done).length + ' de ' + all.length + ' hechos</span></div>' +
+            (s === tdy || s === plan.start ? '<span></span>' : '<button class="lb" data-off="' + s + '">Libre</button>')) + '</div>';
+    }
     h += '</div>';
   }
-  // vueltas
-  h += '<div class="pl-h"><h3>Vueltas</h3><span>al ritmo actual</span></div><div class="pl-g" style="padding:2px 8px"><table class="vt">' +
-    vs.map(x => '<tr class="' + (x.d < today() && x.full ? 'past' : '') + (x.d > plan.end ? ' late' : '') + '"><td>' + ord(x.v) + ' vuelta' + (x.full ? '' : ' (en curso)') + '</td><td>' + (x.full ? fd(x.d) : '—') + '</td></tr>').join('') + '</table></div>';
-  // próximos días
-  h += '<div class="pl-h"><h3>Calendario</h3><span>Toca «Libre» si un día no vas a poder</span></div><div class="pl-g" style="padding:0 6px">';
-  for (const day of days) {
-    if (day.d > plan.end && day !== days[0]) { h += '<p class="pl-ok">Después del ' + fd(plan.end) + ' el plan sigue al mismo ritmo.</p>'; break; }
-    const all = [...day.tr.A, ...day.tr.B];
-    const vNew = all.filter(x => x.plan || x.done).some(x => x.k % SEQ[x.t].length === SEQ[x.t].length - 1);
-    h += '<div class="dy' + (day.off ? ' off' : '') + (day.d === plan.end ? ' end' : '') + '"><div class="d"><b>' + fd(day.d).split(' ')[0] + ' ' + fd(day.d).split(' ')[1] + '</b>' + fd(day.d).split(' ')[2] + '</div>' +
-      (day.off ? '<div class="c">Día libre</div><button class="lb" data-off="' + day.d + '">Quitar</button>'
-        : '<div class="c"><b>' + esc(gTxt(groupLabel(day.tr.A))) + '</b><br><b>' + esc(gTxt(groupLabel(day.tr.B))) + '</b>' + (vNew ? '<em>fin de vuelta</em>' : '') + '<span>' + fm(all.reduce((s, x) => s + x.sec, 0)) + ' · ' + artTxt(all) + '</span></div>' +
-          (day.today ? '<span></span>' : '<button class="lb" data-off="' + day.d + '">Libre</button>')) + '</div>';
-  }
-  h += '</div>';
-  // audios marcados de cualquier día: se pueden desmarcar uno a uno
-  const nMk = doneCount('A') + doneCount('B');
-  h += '<div class="pl-h"><h3>Audios marcados</h3><span>' + (nMk ? 'toca el círculo para desmarcar' : '') + '</span></div>';
+  // audios marcados
+  h += '<div class="pl-h"><h3>Audios marcados</h3><span>' + (nDone ? 'toca el círculo para desmarcar' : '') + '</span></div>';
   if (planUndo) h += '<button class="pl-undo" data-undo="1">Deshacer el borrado (' + planUndo.n + ' audios)</button>';
-  if (!nMk) h += '<div class="pl-g"><p class="pl-ok">No hay ningún audio marcado.</p></div>';
+  if (!nDone) h += '<div class="pl-g"><p class="pl-ok">No hay ningún audio marcado.</p></div>';
   else {
-    h += '<details class="pl-g pl-mk"' + (planTab === 'mk' ? ' open' : '') + '><summary>Ver los ' + nMk + ' audios marcados</summary>';
-    for (const t in TRK) {
-      const ks = Object.keys(plan.done[t]).sort((a, b) => (plan.done[t][b] || '').localeCompare(plan.done[t][a] || '') || b - a);
-      if (ks.length) h += '<div class="pl-gt"><b>' + TNAME[t] + '</b><span>' + ks.length + '</span></div>' + ks.map(k => auRowMarked(t, k)).join('');
-    }
-    h += '</details>';
+    const ks = Object.keys(plan.done).sort((a, b) => plan.done[b].localeCompare(plan.done[a]) || b.localeCompare(a));
+    h += '<details class="pl-g pl-mk"><summary>Ver los ' + nDone + ' audios marcados</summary>' + ks.map(k => { const [v, i] = k.split('|').map(Number); return auRow({ v, i, d: 0 }); }).join('') + '</details>';
   }
   // ajustes
-  const step = t => '<div class="pl-row"><span>' + TNAME[t] + '</span><div class="fsz"><button data-pm="' + t + '|-15" aria-label="Quitar 15 minutos">−</button><output>' + fm(plan['m' + t] * 60) + '</output><button data-pm="' + t + '|15" aria-label="Añadir 15 minutos">+</button></div></div>';
-  h += '<div class="pl-h"><h3>Ajustes</h3><span></span></div><div class="pl-g" style="padding:12px"><div class="pl-cfg">' + step('A') + step('B') +
-    '<div class="pl-row"><span>Empiezo el</span><input type="date" data-date="start" value="' + plan.start + '"></div>' +
-    '<div class="pl-row"><span>Fecha objetivo</span><input type="date" data-date="end" value="' + plan.end + '"></div>' +
-    '<div><span style="font-size:13px;color:var(--muted)">Días libres (toca para quitar)</span><div class="pl-off" style="margin-top:6px">' +
+  h += '<div class="pl-h"><h3>Ajustes</h3><span></span></div><div class="pl-g" style="padding:12px"><div class="pl-cfg">' +
+    '<div class="pl-row"><span>Empiezo el (lunes)</span><input type="date" data-date="start" value="' + plan.start + '"></div>' +
+    '<div class="pl-row"><span>Vueltas</span><div class="fsz"><button data-laps="-1" aria-label="Una vuelta menos">−</button><output>' + plan.laps + '</output><button data-laps="1" aria-label="Una vuelta más">+</button></div></div>' +
+    '<div><span style="font-size:13px;color:var(--muted)">Días libres (su trabajo se hace el día anterior; toca para quitar)</span><div class="pl-off" style="margin-top:6px">' +
     (plan.off.length ? plan.off.slice().sort().map(d => '<button data-off="' + d + '">' + fd(d) + ' ✕</button>').join('') : '<span style="font-size:13px;color:var(--muted)">Ninguno</span>') + '</div></div>' +
-    '<p class="hint" style="margin:0">Tu progreso se guarda en este móvil. Si borras los datos de la app o del navegador, se pierde.</p>' +
-    (nMk ? '<button class="pl-reset" data-reset="1">Borrar todo lo marcado</button>' : '') + '</div></div>';
+    '<p class="hint" style="margin:0">Tu progreso se guarda en este móvil. Si borras los datos de la app o del navegador, se pierde. Las marcas del plan anterior (21 dic – 28 feb) siguen guardadas aparte.</p>' +
+    (nDone ? '<button class="pl-reset" data-reset="1">Borrar todo lo marcado</button>' : '') + '</div></div>';
   return h;
 }
 function openPlan(keep) {
-  if (!keep) { planTab = 'hoy'; planUndo = null; }
-  const sub = () => fm(plan.mA * 60) + ' CE y Ley 39 · ' + fm(plan.mB * 60) + ' bloque 3 al día';
+  if (!keep) planUndo = null;
+  const sub = () => plan.laps + ' vueltas de 14 días · del ' + fd(plan.start) + ' al ' + fd(endDate());
   const html = head('Plan de audios', sub()) + '<div class="pl-wrap" id="plw">' + planHTML() + '</div>';
   if (keep && !sheet.hidden && $('#plw')) {
     const y = $('#plw').scrollTop;
@@ -1696,29 +1691,27 @@ function openPlan(keep) {
 shc.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b || !$('#plw')) return;
-  if (b.dataset.pk || b.dataset.extra) {
-    const [t, k] = (b.dataset.pk || b.dataset.extra).split('|');
-    if (b.closest('.pl-mk')) planTab = 'mk';
-    if (plan.done[t][k]) delete plan.done[t][k]; else plan.done[t][k] = today();
+  if (b.dataset.pk) {
+    const k = b.dataset.pk;
+    if (plan.done[k]) delete plan.done[k]; else plan.done[k] = today();
     savePlan(); openPlan(true);
   } else if (b.dataset.off) {
     const d = b.dataset.off, i = plan.off.indexOf(d);
     if (i >= 0) plan.off.splice(i, 1); else plan.off.push(d);
-    savePlan(); openPlan(true); toast(i >= 0 ? fd(d) + ': vuelve a ser día de estudio' : fd(d) + ': día libre');
-  } else if (b.dataset.pm) {
-    const [t, n] = b.dataset.pm.split('|');
-    plan['m' + t] = Math.max(0, Math.min(480, plan['m' + t] + +n));
+    savePlan(); openPlan(true); toast(i >= 0 ? fd(d) + ': vuelve a ser día de estudio' : fd(d) + ': libre; se hace el ' + fd(workDate(d)));
+  } else if (b.dataset.laps) {
+    plan.laps = Math.max(1, Math.min(10, plan.laps + +b.dataset.laps));
     savePlan(); openPlan(true);
   } else if (b.dataset.reset) {
     // los cuadros de confirmación del navegador no se muestran dentro del artefacto: se confirma con un segundo toque
-    const n = doneCount('A') + doneCount('B');
+    const n = Object.keys(plan.done).length;
     if (!b.classList.contains('armed')) {
       b.classList.add('armed'); b.textContent = 'Toca otra vez para borrar ' + n + (n === 1 ? ' audio marcado' : ' audios marcados');
       clearTimeout(planArm); planArm = setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = 'Borrar todo lo marcado'; } }, 5000);
     } else {
       clearTimeout(planArm);
       planUndo = { done: JSON.parse(JSON.stringify(plan.done)), n };
-      plan.done = { A: {}, B: {} }; savePlan(); openPlan(true); toast(n === 1 ? 'Borrado 1 audio marcado' : 'Borrados ' + n + ' audios marcados');
+      plan.done = {}; savePlan(); openPlan(true); toast(n === 1 ? 'Borrado 1 audio marcado' : 'Borrados ' + n + ' audios marcados');
     }
   } else if (b.dataset.undo) {
     if (planUndo) { plan.done = planUndo.done; const n = planUndo.n; planUndo = null; savePlan(); openPlan(true); toast(n === 1 ? 'Recuperado 1 audio marcado' : 'Recuperados ' + n + ' audios marcados'); }
