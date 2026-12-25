@@ -392,6 +392,13 @@ mark.h0{background:var(--hy)}mark.h1{background:var(--hg)}mark.h2{background:var
 #plan small em{font-style:normal;color:var(--nvi);font-weight:600}
 #plan b{display:block;font:600 17.5px/1.3 var(--serif);margin-top:6px;color:var(--ink)}
 #plan i{display:block;font-style:normal;font-size:13.5px;color:var(--ink2);margin-top:6px}
+#plan .pl-cl{display:grid;gap:5px;margin-top:8px}
+#plan .pl-cl div,.dy .pl-cl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#plan .pl-cl b{display:inline;margin:0;font:600 17px/1.3 var(--serif);color:var(--ink)}
+#plan .pl-cl span,.dy .pl-cl span{display:inline;flex:none;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.dy .pl-cl{display:grid;gap:2px;margin-top:3px}
+.pl-cl b em{font-style:normal;white-space:nowrap}
+.dy .c .pl-cl em{margin:0;padding:0;background:none;color:inherit;font-size:inherit;font-weight:inherit;border-radius:0;display:inline}
 #plan .pg{height:3px;background:var(--nvs);border-radius:3px;margin-top:12px;overflow:hidden}
 #plan .pg span{display:block;height:100%;background:var(--nvi)}
 .pl-wrap{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(28px + env(safe-area-inset-bottom,0px))}
@@ -1534,6 +1541,14 @@ const artRange = arts => {   // «LGT 1–46 · RGAT 1–1»
   return g.map(x => LBL[x.law] + ' ' + x.a + (x.b !== x.a ? '–' + x.b : '')).join(' · ');
 };
 const auTxt = i => LBL[AU[i][0]] + ' ' + AU[i][1] + '–' + AU[i][2];
+function rngTxt(its) {   // «LGT 1–50» · «RGAT 201–208 · RGR 1–40»
+  const g = [];
+  for (const it of its) { const [law, a, b] = AU[it.i], l = g[g.length - 1]; if (l && l.law === law && a <= l.b + 1) l.b = Math.max(l.b, b); else g.push({ law, a, b }); }
+  return g.map(x => LBL[x.law] + ' ' + x.a + '–' + x.b);
+}
+// una fila por bloque: rango · nº de audios y tiempo
+// (los rangos no se parten por dentro: «RGAT 41–70» va siempre entero; en el calendario solo se indica el tiempo)
+const blockRows = (items, short) => Object.keys(TRK).map(t => { const its = items.filter(x => x.t === t); return its.length ? '<div><b>' + rngTxt(its).map(x => '<em>' + esc(x) + '</em>').join(' · ') + '</b><span>' + (its.length > 1 && !short ? its.length + ' audios · ' : '') + fm(its.reduce((a, x) => a + x.sec, 0)) + '</span></div>' : ''; }).join('');
 const key = (v, i) => v + '|' + i;
 
 // fecha de cada día del plan (vuelta v, día d); los días libres pasan su trabajo al día de estudio anterior
@@ -1590,10 +1605,9 @@ function renderPlanCard() {
   }
   const s = ph === 'antes' ? plan.start : tdy, on = itemsOn(s);
   const sl = on.slots[0] || slotOf(s), hechos = on.items.filter(x => x.done).length;
-  const lines = Object.keys(TRK).map(t => on.items.filter(x => x.t === t).map(x => auTxt(x.i)).join(' · ')).filter(Boolean);
   b.innerHTML = '<small><span>' + (s === tdy ? 'Hoy' : esc(fd(s))) + ' · ' + (sl ? ord(sl.v) + ' vuelta, día ' + (sl.d + 1) + (on.slots.length > 1 ? ' y ' + (on.slots[on.slots.length - 1].d + 1) : '') + ' de 14' : '') + '</span><em>' + hechos + ' de ' + on.items.length + '</em></small>' +
-    '<b>' + lines.map(esc).join('<br>') + '</b>' +
-    '<i>' + esc(fm(on.items.reduce((a, x) => a + x.sec, 0)) + (pend.length ? ' · ' + pend.length + (pend.length === 1 ? ' audio pendiente' : ' audios pendientes') + ' para la tarde' : '')) + '</i>' +
+    '<div class="pl-cl">' + blockRows(on.items) + '</div>' +
+    '<i>' + esc('Total ' + fm(on.items.reduce((a, x) => a + x.sec, 0)) + (pend.length ? ' · ' + pend.length + (pend.length === 1 ? ' audio pendiente' : ' audios pendientes') + ' para la tarde' : '')) + '</i>' +
     '<div class="pg"><span style="width:' + (on.items.length ? hechos / on.items.length * 100 : 0).toFixed(1) + '%"></span></div>';
   b.hidden = false;
 }
@@ -1651,10 +1665,10 @@ function planHTML() {
     h += '<div class="pl-h"><h3>Calendario</h3><span>Toca «Libre» y ese día se hace el día anterior</span></div><div class="pl-g" style="padding:0 6px">';
     for (let s = from; s <= until; s = addD(s, 1)) {
       const on = itemsOn(s), sl = slotOf(s), p = fd(s).split(' ');
-      const all = on.items, lines = Object.keys(TRK).map(t => all.filter(x => x.t === t).map(x => auTxt(x.i)).join(' · ')).filter(Boolean);
+      const all = on.items;
       h += '<div class="dy' + (on.off ? ' off' : '') + (sl && sl.d === NDAYS - 1 ? ' end' : '') + '"><div class="d"><b>' + p[0] + ' ' + p[1] + '</b>' + p[2] + '</div>' +
         (on.off ? '<div class="c">Libre (se hace el ' + esc(fd(workDate(s))) + ')</div><button class="lb" data-off="' + s + '">Quitar</button>'
-          : '<div class="c"><b>' + esc(on.slots.map(x => 'Día ' + (x.d + 1)).join(' + ')) + '</b>' + (on.slots.length > 1 ? '<em>día doble</em>' : '') + (sl && sl.d === NDAYS - 1 ? '<em>fin de la ' + ord(sl.v) + ' vuelta</em>' : '') + '<br>' + lines.map(esc).join('<br>') + '<span>' + fm(all.reduce((a, x) => a + x.sec, 0)) + ' · ' + all.filter(x => x.done).length + ' de ' + all.length + ' hechos</span></div>' +
+          : '<div class="c"><b>' + esc(on.slots.map(x => 'Día ' + (x.d + 1)).join(' + ')) + '</b>' + (on.slots.length > 1 ? '<em>día doble</em>' : '') + (sl && sl.d === NDAYS - 1 ? '<em>fin de la ' + ord(sl.v) + ' vuelta</em>' : '') + '<div class="pl-cl sm">' + blockRows(all, true) + '</div><span>Total ' + fm(all.reduce((a, x) => a + x.sec, 0)) + ' · ' + all.filter(x => x.done).length + ' de ' + all.length + ' hechos</span></div>' +
             (s === tdy || s === plan.start ? '<span></span>' : '<button class="lb" data-off="' + s + '">Libre</button>')) + '</div>';
     }
     h += '</div>';

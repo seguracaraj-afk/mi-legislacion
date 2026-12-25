@@ -26,7 +26,7 @@ Instalar en el móvil
 Abre esa dirección en Chrome > menú ⋮ > «Instalar aplicación» (o «Añadir a pantalla de inicio»).
 
 Actualizar
-Cuando cambie cualquier archivo, sube la versión en sw.js (por ejemplo mileg-v5 -> mileg-v6).
+Cuando cambie cualquier archivo, sube la versión en sw.js (por ejemplo mileg-v6 -> mileg-v7).
 El móvil descarga la nueva versión al abrir la app con conexión; a veces hace falta cerrarla y abrirla
 una segunda vez.
 

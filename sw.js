@@ -2,7 +2,7 @@
 // Al cambiar cualquier archivo, sube la versión para que los móviles descarguen la nueva.
 // Tus favoritos, subrayados, anotaciones y progreso se guardan en el navegador (localStorage), no en esta caché:
 // cambiar de versión no los borra.
-const VERSION = 'mileg-v5';
+const VERSION = 'mileg-v6';
 const CX = ['CE', 'L39', 'LGT', 'RGAT', 'RGR', 'IVA', 'IRPF', 'LC', 'index'].map(n => './cx/' + n + '.json');
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './lex-data.json', './lex-comp.json', './hl-data.json', './hl-comp.json',
