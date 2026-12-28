@@ -167,6 +167,22 @@ details.dgr .rows{border-top:1px solid var(--line);padding:2px 6px}
 .nueva{margin-top:1em;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:4px 14px 10px;font-size:.92em}
 .nueva summary{cursor:pointer;min-height:40px;padding-top:9px;color:var(--nvi);font:600 14px var(--sans)}
 .dsup pre{overflow-x:auto;margin:.7em 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:12px/1.5 ui-monospace,Consolas,monospace}
+
+/* test del día */
+.tstick{position:sticky;top:0;z-index:2;background:var(--bg);margin:-16px 0 10px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.tbar{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tprog{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}
+.tprog i{display:block;height:100%;background:var(--nv);transition:width .25s}
+#diam{overflow-anchor:none}
+.tq{scroll-margin-top:60px}
+.tq:focus{outline:none}
+.tq>b{font-size:16.5px}
+.dq .opt[aria-disabled=true]{cursor:default}
+.dq button.opt.armed{color:inherit}
+.texp{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.texp p{font-size:14.5px;line-height:1.5}
+.tlink{margin-top:6px;min-height:40px;color:var(--nvi);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tres>b{font-size:28px}
 </style>
 <section id="home" class="view" hidden aria-label="Inicio">
   <div class="hw">
@@ -1474,8 +1490,13 @@ const DTABS = [['art', 'Artículos'], ['conc', 'Ley ↔ Reglamento'], ['temas', 
 let diaCur = null, diaArm = 0;
 const hashOf = (L, a) => (L.dia ? 'd' + L.dia + '-' : '') + slugOf(ownL(L, a), a);
 async function loadDoce() {
-  try { const r = await fetch('doce.json'); return r.ok ? await r.json() : null; }
-  catch (e) { console.warn('Organización de 12 días no disponible', e); return null; }
+  try {
+    const r = await fetch('doce.json');
+    if (!r.ok) return null;
+    const d = await r.json();
+    try { const t = await fetch('tests.json'); d.tests = t.ok ? await t.json() : {}; } catch (e) { d.tests = {}; }
+    return d;
+  } catch (e) { console.warn('Organización de 12 días no disponible', e); return null; }
 }
 // llegada la fecha de entrada en vigor, la redacción nueva pasa a ser el texto principal y la anterior queda al final
 function cambiaDe(a) {
@@ -1570,7 +1591,128 @@ function qH(x, q, k) {
     '<button class="opt' + (r == null || !q.ok ? '' : 'ABCD'[i] === q.ok ? ' ok' : i === r ? ' ko' : '') + '" data-op="' + i + '"><b>' + 'ABCD'[i] + '</b><span>' + esc(o) + '</span></button>').join('') +
     '<small>OEP ' + q.y + ', primer ejercicio, modelo A, n.º ' + q.n + (q.ok ? '' : ' · sin respuesta válida en la plantilla') + '</small></div>';
 }
+/* ---------- test del día: 80 preguntas de los artículos de la jornada ----------
+   Salen primero las menos vistas, en orden aleatorio y con las opciones barajadas. */
+const NTEST = 80, TREG = 2; // TREG: regla con la que se eligen las 80 preguntas
+// sesión elegida con una regla anterior y todavía sin contestar: se puede rehacer sin perder nada
+const tVieja = s => s.reg !== TREG && !s.fin && s.ids.length === (s.base || []).length && s.r.every(r => r == null);
+const TD = { ses: st.get('doce.tses', {}), vis: st.get('doce.tvis', {}), fal: st.get('doce.tfal', {}), ult: st.get('doce.tult', {}) };
+const tSave = () => { st.set('doce.tses', TD.ses); st.set('doce.tvis', TD.vis); st.set('doce.tfal', TD.fal); st.set('doce.tult', TD.ult); };
+const tPool = n => (DOCE.tests && DOCE.tests[n]) || [];
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// modo: sin indicar = preguntas de la vuelta; 'reset' = las mismas sin respuestas; 'falladas' = solo las falladas
+function tNueva(n, modo) {
+  const pool = tPool(n), prev = TD.ses[n], by = new Map(pool.map(q => [q.id, q]));
+  const base = prev && prev.base && prev.base.every(id => by.has(id)) ? prev.base : null;
+  const misma = modo === 'reset' && base && prev.reg === TREG; // repetir las mismas solo si se eligieron con la regla actual
+  let p;
+  if (modo === 'falladas') p = mix(pool.filter(q => TD.fal[q.id]));
+  else if (misma) p = mix(base.map(id => by.get(id)));
+  else {
+    // entran siempre las oficiales del día; las propias se completan con las que no salieron en la anterior,
+    // las menos contestadas y, a igualdad, las de artículos que más han caído (f). El orden final es aleatorio.
+    const antes = new Set(prev && prev.base || []), ofi = pool.filter(q => q.of);
+    const propias = mix(pool.filter(q => !q.of)).sort((a, b) => (antes.has(a.id) - antes.has(b.id)) || ((TD.vis[a.id] || 0) - (TD.vis[b.id] || 0)) || ((b.f || 0) - (a.f || 0)));
+    p = mix(ofi.concat(propias).slice(0, NTEST));
+  }
+  const ids = p.map(q => q.id);
+  TD.ses[n] = { ids, base: modo === 'falladas' || misma ? base : ids, reg: modo === 'falladas' ? prev.reg : TREG, v: dvuelta(), per: p.map(() => mix([0, 1, 2, 3])), r: p.map(() => null) };
+  tSave();
+}
+// sesión guardada del día; se descarta si el banco ha cambiado y falta alguna pregunta
+function tSes(n) {
+  const s = TD.ses[n];
+  if (!s) return null;
+  const by = new Map(tPool(n).map(q => [q.id, q]));
+  if (!s.ids.every(id => by.has(id))) { delete TD.ses[n]; return null; }
+  return { s, q: s.ids.map(id => by.get(id)) };
+}
+function tCuenta(o) {
+  let ok = 0, ko = 0, bl = 0;
+  o.q.forEach((q, i) => { const r = o.s.r[i]; if (r === -1) bl++; else if (r != null) { if (r === q.ok) ok++; else ko++; } });
+  return { ok, ko, bl, hechas: ok + ko + bl, netas: ok - ko / 4 };
+}
+const num = v => v.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+const origen = q => q.of ? 'Pregunta oficial · OEP ' + q.of.split('-')[0] + ', n.º ' + q.of.split('-')[1] : 'Pregunta de elaboración propia sobre el texto del BOE';
+// una tarjeta por pregunta: se ven todas seguidas y se corrigen al contestar
+function tCard(x, o, i) {
+  const q = o.q[i], r = o.s.r[i], fin = o.s.fin, ya = r != null && r >= 0, ver = ya || fin, per = o.s.per[i], L = LAW[q.a];
+  return '<div class="dbox dq tq" data-tq="' + i + '" tabindex="-1"><b>' + (i + 1) + '. ' + esc(q.s) + '</b>' +
+    per.map((k, j) => '<button class="opt' + (!ver ? '' : k === q.ok ? ' ok' : k === r ? ' ko' : '') + '" data-t="op" data-k="' + k + '"' + (ver ? ' aria-disabled="true"' : '') + '><b>' + 'ABCD'[j] + '</b><span>' + esc(q.o[k]) + '</span></button>').join('') +
+    '<small>' + esc(origen(q)) + '</small>' +
+    (ver ? '<div class="texp" role="status"><b>' + (!ya ? 'En blanco' : r === q.ok ? 'Correcta' : 'Incorrecta') + ' · la respuesta es la ' + 'ABCD'[per.indexOf(q.ok)] + '</b><p><i>' + esc(L.sig + ', ' + (q.l.startsWith('DA') ? q.l : 'art. ' + q.l)) + ':</i> «…' + esc(q.c) + '…»</p>' + (q.nota ? '<p>' + esc(q.nota) + '</p>' : '') + '<button class="tlink" data-ga="' + x.n + '|' + esc(q.a + '|' + q.l) + '">Leer el artículo completo</button></div>' : '') + '</div>';
+}
+function tBarra(o) {
+  const c = tCuenta(o), N = o.q.length, con = c.ok + c.ko;
+  return '<div class="tbar"><span>' + con + ' de ' + N + ' contestadas</span><span>✓ ' + c.ok + ' · ✗ ' + c.ko + '</span></div><div class="tprog"><i style="width:' + (100 * con / N) + '%"></i></div>';
+}
+function tRes(o) {
+  if (!o.s.fin) return '';
+  const c = tCuenta(o), N = o.q.length, fal = o.q.filter(q => TD.fal[q.id]).length;
+  return '<div class="dbox tres"><b>' + num(Math.max(0, c.netas / N * 10)) + ' sobre 10</b><p>Aciertos ' + c.ok + ' · Errores ' + c.ko + ' · En blanco ' + (N - c.ok - c.ko) + ' · Netas ' + num(c.netas) + ' de ' + N + '</p></div>' +
+    (fal ? '<button class="dbtn sec" data-t="falladas">Repetir las falladas (' + fal + ')</button>' : '');
+}
+const tBorrar = '<button class="dbtn sec" data-t="reset">Borrar todo y empezar otra vez</button>';
+function dDia(x) {
+  if (!tPool(x.n).length) return '<div class="dbox"><b>Test del día</b><p>Este día todavía no tiene preparado su test de 80 preguntas.</p></div>';
+  const g = tSes(x.n);
+  if (!g || (g.s.v || 0) !== dvuelta() || tVieja(g.s)) tNueva(x.n);
+  const o = tSes(x.n), nof = tPool(x.n).filter(q => q.of).length, todasOfi = nof && o.q.filter(q => q.of).length === nof;
+  return '<div class="tstick" id="tstick">' + tBarra(o) + '</div><p class="cx-intro">Cada pregunta se corrige al tocar la respuesta. Un error resta 1/4; en blanco no resta.' + (todasOfi ? ' Incluye las ' + nof + ' preguntas oficiales de este día.' : '') + '</p>' + tBorrar +
+    '<div id="ttop">' + tRes(o) + '</div>' + o.q.map((q, i) => tCard(x, o, i)).join('') +
+    '<div id="tfoot">' + (o.s.fin ? tRes(o) : '<button class="dbtn" data-t="acabar">Ver mi nota</button>') + '</div>' + tBorrar;
+}
+function tAccion(b, x) {
+  const n = x.n, t = b.dataset.t;
+  if (t === 'reset') {
+    if (!tArmar(b, 'Toca otra vez para borrar tus respuestas')) return;
+    for (const q of tPool(n)) delete TD.fal[q.id];
+    delete TD.ult[n];
+    tNueva(n, 'reset');
+  } else if (t === 'falladas') tNueva(n, 'falladas');
+  else {
+    const o = tSes(n); if (!o || o.s.fin) return;
+    const s = o.s;
+    if (t === 'op') {
+      const card = b.closest('[data-tq]'), i = +card.dataset.tq, q = o.q[i];
+      if (s.r[i] != null && s.r[i] >= 0) return;
+      s.r[i] = +b.dataset.k;
+      TD.vis[q.id] = (TD.vis[q.id] || 0) + 1;
+      if (s.r[i] === q.ok) delete TD.fal[q.id]; else TD.fal[q.id] = 1;
+      const todas = s.r.every(r => r != null && r >= 0);
+      if (todas) tFin(n, o);
+      tSave();
+      // se cambia solo esa tarjeta para no mover la pantalla
+      card.outerHTML = tCard(x, o, i);
+      diam.querySelector('[data-tq="' + i + '"]').focus({ preventScroll: true });
+      $('#tstick').innerHTML = tBarra(o);
+      if (todas) $('#tfoot').innerHTML = tRes(o); // abajo, donde está el usuario, para que no salte la pantalla
+      return;
+    }
+    if (s.r.some(r => r == null || r < 0) && !tArmar(b, 'Toca otra vez: quedan preguntas sin contestar')) return;
+    tFin(n, o);
+  }
+  tSave();
+  diaScroll[diaCur] = 0; diam.scrollTop = 0; openDia(n, 'test');
+}
+function tArmar(b, aviso) {
+  if (b.classList.contains('armed')) return true;
+  const antes = b.textContent;
+  b.classList.add('armed'); b.textContent = aviso;
+  setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = antes; } }, 4000);
+  return false;
+}
+function tFin(n, o) {
+  o.s.fin = 1;
+  const c = tCuenta(o);
+  TD.ult[n] = { nota: Math.max(0, c.netas / o.q.length * 10), ok: c.ok, ko: c.ko };
+}
 function dTest(x) {
+  if (x.libre) return dOficiales(x);
+  // con test del día, solo ese; los días que aún no lo tienen conservan las preguntas de examen
+  return dDia(x) + (tPool(x.n).length ? '' : dOficiales(x));
+}
+function dOficiales(x) {
   return '<p class="cx-intro">Preguntas oficiales. La respuesta es la de la plantilla de su convocatoria; si la norma ha cambiado después, manda el texto vigente.</p><div class="dmark" id="dmark">' + dScore(x) + '</div>' +
     x.test.map((q, k) => qH(x, q, k)).join('') + '<button class="dbtn sec" data-clear="1">Borrar mis respuestas de este test</button>';
 }
@@ -1611,6 +1753,7 @@ function openDia(n, tab) {
   diat.innerHTML = tabs.map(t => '<button role="tab" data-dt="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '</button>').join('');
   const done = !!D12.done[dkey(n)];
   diam.innerHTML = '<div class="dw">' + (x.libre ? '<p class="cx-intro">' + esc(x.texto) + '</p>' : '') + DRENDER[tab](x) +
+    (tab === 'art' && !x.libre && tPool(n).length ? '<button class="dbtn" data-dtest="1" style="margin-top:16px">Hacer el test del día · ' + Math.min(NTEST, tPool(n).length) + ' preguntas</button>' : '') +
     (tab === 'art' || x.libre ? '<button class="dbtn sec" data-done="1" aria-pressed="' + done + '">' + (done ? '✓ Día hecho (toca para desmarcar)' : 'Marcar el día como hecho') + '</button>' : '') + '</div>';
   diam.scrollTop = diaScroll[diaCur] || 0;
   const on = diat.querySelector('[aria-selected=true]');
@@ -1634,7 +1777,9 @@ diam.addEventListener('click', e => {
   if (!b) return;
   const n = +diaCur.split('/')[0], x = DOCE.dias[n - 1];
   diaScroll[diaCur] = diam.scrollTop;
-  if (b.dataset.ga) { const [d, law, lab] = b.dataset.ga.split('|'); openDiaArt(+d, law, lab); }
+  if (b.dataset.t) tAccion(b, x);
+  else if (b.dataset.dtest) { try { history.replaceState(history.state, '', '#dia-' + n + '/test'); } catch (err) {} diaScroll[n + '/test'] = 0; openDia(n, 'test'); }
+  else if (b.dataset.ga) { const [d, law, lab] = b.dataset.ga.split('|'); openDiaArt(+d, law, lab); }
   else if (b.dataset.read) { const V = LAW['D' + b.dataset.read]; openLaw(V.id, pos[V.id] != null && findLab(V, pos[V.id]) >= 0 ? pos[V.id] : labOf(V, V.arts[0])); }
   else if (b.dataset.goDia) diaGo(+b.dataset.goDia);
   else if (b.dataset.done) { if (D12.done[dkey(n)]) delete D12.done[dkey(n)]; else D12.done[dkey(n)] = 1; st.set('doce.done', D12.done); openDia(n, diaCur.split('/')[1]); renderDoceHome(); }
