@@ -106,7 +106,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #home.t12 #cont,#home.t12 #grid,#home.t12 #comp,#home.t12 .foot,#home:not(.t12) #doceh{display:none!important}
 .d-hoy{margin:14px 2px 10px;font-size:14px;color:var(--muted)}
 .d-list{display:grid;gap:10px}
-@media(min-width:720px){.d-list{grid-template-columns:1fr 1fr}}
+/* dos columnas: días 1-7 a la izquierda y 8-14 a la derecha */
+.d-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column}
 .d-card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--sh)}
 .d-card:active{background:var(--nvs)}
 .d-card>span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--nvs);color:var(--nvi);font:700 21px var(--serif)}
@@ -115,6 +116,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .d-card em{font-style:normal;font-size:12px;font-weight:600;color:var(--nvi);white-space:nowrap}
 .d-card.hoy{border:2px solid var(--nvi)}
 .d-card.libre>span{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.d-card b{overflow-wrap:anywhere}
+/* en el móvil cada tarjeta es compacta: número, título y fecha (los artículos se ven al entrar) */
+@media(max-width:719px){
+  .d-list{gap:8px}
+  .d-card{grid-template-columns:32px minmax(0,1fr);gap:0 9px;align-content:center;min-height:66px;padding:9px 9px;border-radius:14px}
+  .d-card>span{grid-row:1/span 2;width:32px;height:32px;border-radius:10px;font-size:16px}
+  .d-card b{font-size:14.5px;line-height:1.25}
+  .d-card i{font-size:12px;margin-top:2px}
+  .d-card em{grid-column:2;font-size:11.5px}
+  .d-card em:empty{display:none}
+  .d-sub{display:none}
+}
 #dia .rbar{grid-template-columns:48px minmax(0,1fr) 48px}
 #diat{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;justify-content:safe center}
 #diat button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:14.5px}
@@ -163,9 +176,9 @@ details.dgr .rows{border-top:1px solid var(--line);padding:2px 6px}
     </div>
     <div class="htabs" role="tablist"><button role="tab" data-tab="leyes">Leyes</button><button role="tab" data-tab="doce">12 días</button></div>
     <button id="cont" hidden></button>
-        <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"></div>
     <section id="comp" hidden aria-label="Legislación complementaria"></section>
-    <div id="doceh"><p class="d-hoy" id="dhead"></p><div class="d-list" id="dlist"></div><button id="plan" hidden aria-label="Abrir el plan de audios"></button></div>
+    <div id="doceh"><p class="d-hoy" id="dhead"></p><div class="d-list" id="dlist"></div></div>
     <p class="foot">Texto literal de los textos consolidados del «BOE» incluidos en el documento de estudio. Notas editoriales del BOE no incluidas.</p>
   </div>
 </section>
@@ -447,77 +460,6 @@ mark.h0{background:var(--hy)}mark.h1{background:var(--hg)}mark.h2{background:var
 .tg i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 .tg[aria-pressed=true] i{background:var(--nv)}.tg[aria-pressed=true] i::after{transform:translateX(20px)}
 #shc .set{overflow-y:auto;overscroll-behavior:contain}
-/* ---------- plan de audios ---------- */
-#plan{display:block;width:100%;text-align:left;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 18px 14px;box-shadow:var(--sh)}
-#plan:active{background:var(--nvs)}
-#plan small{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
-#plan small em{font-style:normal;color:var(--nvi);font-weight:600}
-#plan b{display:block;font:600 17.5px/1.3 var(--serif);margin-top:6px;color:var(--ink)}
-#plan i{display:block;font-style:normal;font-size:13.5px;color:var(--ink2);margin-top:6px}
-#plan .pl-cl{display:grid;gap:5px;margin-top:8px}
-#plan .pl-cl div,.dy .pl-cl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-#plan .pl-cl b{display:inline;margin:0;font:600 17px/1.3 var(--serif);color:var(--ink)}
-#plan .pl-cl span,.dy .pl-cl span{display:inline;flex:none;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.dy .pl-cl{display:grid;gap:2px;margin-top:3px}
-.pl-cl b em{font-style:normal;white-space:nowrap}
-.dy .c .pl-cl em{margin:0;padding:0;background:none;color:inherit;font-size:inherit;font-weight:inherit;border-radius:0;display:inline}
-#plan .pg{height:3px;background:var(--nvs);border-radius:3px;margin-top:12px;overflow:hidden}
-#plan .pg span{display:block;height:100%;background:var(--nvi)}
-.pl-wrap{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(28px + env(safe-area-inset-bottom,0px))}
-.pl-st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 6px}
-.pl-st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.pl-st span{display:block;font-size:12px;color:var(--muted)}
-.pl-st b{display:block;font:700 19px/1.2 var(--serif);color:var(--nvi);margin-top:2px}
-.pl-st small{display:block;font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.35}
-.pl-msg{margin:8px 0 0;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.42;background:var(--nvs);color:var(--ink)}
-.pl-msg.bad{background:rgba(214,98,40,.14)}
-.pl-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 2px 8px}
-.pl-h h3{font:700 17px var(--serif);margin:0;color:var(--ink)}
-.pl-h span{font-size:12.5px;color:var(--muted);text-align:right}
-.pl-g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 4px 4px;margin-bottom:10px}
-.pl-gt{display:flex;justify-content:space-between;gap:8px;padding:8px 10px 4px;font-size:12.5px;color:var(--muted)}
-.pl-gt b{color:var(--ink2);font-weight:600}
-.au{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:6px;padding:4px 4px 4px 2px;border-radius:12px}
-.au .ck{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.au .ck i{width:26px;height:26px;border-radius:50%;border:2px solid var(--nvi);display:grid;place-items:center;color:transparent;transition:background .15s}
-.au .ck[aria-pressed=true] i{background:var(--nvi);color:var(--bg)}
-.au .ck[aria-pressed=true]+.ai b{text-decoration:line-through;color:var(--muted)}
-.ai b{display:block;font-size:15.5px;font-weight:650;color:var(--ink)}
-.ai span{display:block;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ai small{display:block;font-size:11.5px;color:var(--muted);opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.au .op{min-height:36px;padding:0 12px;border-radius:18px;background:var(--nvs);color:var(--nvi);font-size:13.5px;font-weight:600}
-.pl-more{display:block;width:calc(100% - 8px);margin:4px 4px 6px;min-height:40px;border-radius:12px;border:1px dashed var(--line);color:var(--nvi);font-size:13.5px;font-weight:600}
-.pl-ok{padding:12px 10px;font-size:14px;color:var(--ink2)}
-.dy{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.35}
-.dy .d{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
-.dy .d b{display:block;color:var(--ink2);font-size:13.5px}
-.dy .c b{font-weight:600;color:var(--ink)}
-.dy .c span{display:block;color:var(--muted);font-size:12px}
-.dy .c em{font-style:normal;display:inline-block;font-size:11px;font-weight:700;color:var(--nvi);background:var(--nvs);border-radius:8px;padding:1px 6px;margin-left:4px}
-.dy.off .c{color:var(--muted);font-style:italic}
-.dy.end{border-bottom:2px solid var(--nvi)}
-.dy .lb{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);color:var(--muted);font-size:12px}
-.vt{width:100%;border-collapse:collapse;font-size:13.5px}
-.vt td{padding:8px 6px;border-bottom:1px solid var(--line)}
-.vt td:last-child{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
-.vt tr.past td{color:var(--muted)}
-.vt tr.late td:last-child{color:#c2541b;font-weight:600}
-.pl-cfg{display:grid;gap:10px}
-.pl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px}
-.pl-row .fsz button{width:44px;height:40px}
-.pl-row output{min-width:64px;text-align:center}
-.pl-row input{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px var(--sans);padding:0 8px}
-.pl-off{display:flex;flex-wrap:wrap;gap:6px}
-.pl-off button{min-height:34px;padding:0 10px;border-radius:17px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--ink2)}
-.pl-reset{margin-top:14px;min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);color:#c2541b;font-size:14px}
-.pl-reset.armed{background:#c2541b;border-color:#c2541b;color:#fff;font-weight:600}
-.pl-undo{display:block;width:100%;margin:0 0 10px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--nvi);font-size:14px;font-weight:600}
-details.pl-mk>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 10px;font-size:14.5px;color:var(--ink)}
-details.pl-mk>summary::-webkit-details-marker{display:none}
-details.pl-mk>summary::after{content:'▾';color:var(--muted);margin-left:8px}
-details.pl-mk[open]>summary::after{content:'▴'}
-.pl-mk .pl-gt{padding:8px 10px 2px}
-.au .when{display:block;font-size:12px;color:var(--muted)}
 .prev{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-family:var(--rf);font-size:var(--fs);line-height:1.6}
 </style>
 <div id="scrim" hidden></div>
@@ -726,7 +668,6 @@ function renderHome() {
   if (LAW[VC]) cards.push(card(LAW[VC]));
   $('#grid').innerHTML = cards.join('');
   renderComp();
-  renderPlanCard();
 }
 
 const CCATS = ['Ley 40/2015', 'TREBEP', 'Unión Europea', 'Igualdad y violencia de género', 'Impuesto sobre Sociedades', 'Aduanas', 'Otras materias complementarias'];
@@ -1581,8 +1522,8 @@ function renderDoceHome() {
   const v = dvuelta(), hoy = dhoy();
   $('#dhead').textContent = (v + 1) + '.ª vuelta' + (hoy ? ' · hoy es el día ' + hoy : ' · empieza el ' + dfecha(0, 1));
   $('#dlist').innerHTML = DOCE.dias.map(x => {
-    const sub = x.libre ? 'Práctica opcional: test y supuestos' : x.bloques.slice(0, 3).map(b => b.tramos.filter(g => !g[1].startsWith('DA')).map(tramoTxt).join(' · ')).join(' · ');
-    return '<button class="d-card' + (x.n === hoy ? ' hoy' : '') + (x.libre ? ' libre' : '') + '" data-dia="' + x.n + '"><span>' + x.n + '</span><div><b>' + esc(x.libre ? x.titulo : x.fin) + '</b><i>' + esc(dfecha(v, x.n) + ' · ' + sub) + '</i></div><em>' + (D12.done[dkey(x.n)] ? '✓ Hecho' : x.n === hoy ? 'Hoy' : '') + '</em></button>';
+    const sub = x.libre ? 'Test y supuestos' : x.bloques.slice(0, 3).map(b => b.tramos.filter(g => !g[1].startsWith('DA')).map(tramoTxt).join(' · ')).join(' · ');
+    return '<button class="d-card' + (x.n === hoy ? ' hoy' : '') + (x.libre ? ' libre' : '') + '" data-dia="' + x.n + '"><span>' + x.n + '</span><div><b>' + esc(x.libre ? x.titulo : x.fin) + '</b><i>' + esc(dfecha(v, x.n)) + '<span class="d-sub"> · ' + esc(sub) + '</span></i></div><em>' + (D12.done[dkey(x.n)] ? '✓ Hecho' : x.n === hoy ? 'Hoy' : '') + '</em></button>';
   }).join('');
 }
 const artBtn = (x, law, lab) => '<button data-ga="' + x.n + '|' + esc(law + '|' + lab) + '">' + esc(lab) + '</button>';
@@ -1636,7 +1577,7 @@ function dSup(x) {
     x.sup.map(s => '<div class="dbox dsup"><b>OEP ' + s.y + ' · Supuesto ' + s.s + '</b><details' + (x.sup.length === 1 ? ' open' : '') + '><summary>Enunciado</summary>' + ps(DOCE.sup[s.y + '-' + s.s]) + '</details>' +
       s.pregs.map(q => '<div class="dpre"><b>Pregunta ' + q.n + '</b>' + ps(q.t) + '</div>').join('') + '</div>').join('');
 }
-const RUTINA = [['0:00-0:20', 'Recuerdo sin mirar (3 dudas)'], ['0:20-1:15', 'Tributario I: LGT y reglamento'], ['1:20-2:15', 'Tributario II'], ['2:20-3:20', 'IVA o IRPF, con un ejemplo'], ['3:25-4:05', 'Constitución o Ley 39'], ['4:10-4:25', 'Otras materias'], ['4:25-4:45', '6 preguntas test en 7 minutos y corregir'], ['4:45-5:00', 'Práctica escrita']];
+const RUTINA = [['0:00-0:20', 'Recuerdo sin mirar (3 dudas)'], ['0:20-1:15', 'Tributario I: LGT / REGLAMENTOS'], ['1:20-2:15', 'Tributario II'], ['2:20-3:20', 'IVA o IRPF, con un ejemplo'], ['3:25-4:05', 'Constitución o LEY 39'], ['4:10-4:25', 'Otras materias'], ['4:25-4:45', '6 preguntas test en 7 minutos y corregir'], ['4:45-5:00', 'Práctica escrita']];
 function dRep(x) {
   const dias = x.repaso.d.split(' ').map(s => [parseInt(s, 10), s.endsWith('*')]);
   return '<h3>Antes de empezar<small>Recupera sin mirar</small></h3><div class="dbox"><b>' + esc(x.repaso.q) + '</b></div><h3>Días que toca repasar</h3><div class="dref">' +
@@ -1656,7 +1597,7 @@ function openDia(n, tab) {
   setTab('doce');
   home.hidden = true; reader.hidden = true; cur = null; cxv.hidden = true; cxCur = null; cxRet = null; cxArt = null; cxRetBtn();
   diav.hidden = false; diaCur = n + '/' + tab;
-  $('#diat1').textContent = 'Día ' + n + (x.libre ? ' · domingo libre' : ' · ' + x.fin);
+  $('#diat1').textContent = 'Día ' + n + ' · ' + (x.libre ? x.titulo : x.fin);
   $('#diat2').textContent = dfecha(dvuelta(), n) + ' · ' + (dvuelta() + 1) + '.ª vuelta';
   diat.innerHTML = tabs.map(t => '<button role="tab" data-dt="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '</button>').join('');
   const done = !!D12.done[dkey(n)];
@@ -1741,264 +1682,6 @@ addEventListener('claude:export', e => {
 });
 
 
-/* ---------- plan de audios: vueltas de 14 días (lunes a domingo), con pendientes para recuperar por la tarde ---------- */
-// AU: [norma, art. inicial, art. final, segundos, archivo] (duración medida de cada audio)
-const AU = [["CE",1,10,1551,"1_A_10_CE.m4a"],["CE",11,20,1471,"Artículos_11_al_20_de_la_Constitución.m4a"],["CE",21,30,1575,"Artículos_21_al_30_de_la_Constitución.m4a"],["CE",31,40,1321,"Artículos_31_al_40_para_Hacienda.m4a"],["CE",41,50,1493,"Artículos_41_al_50_de_la_Constitución.m4a"],["CE",51,60,1648,"Artículos_51_al_60_de_la_Constitución.m4a"],["CE",61,70,1782,"Artículos_61_al_70_de_la_Constitución.m4a"],["CE",71,80,1173,"Artículos_71_al_80_de_la_Constitución.m4a"],["CE",81,90,1584,"81_a_90_CE.m4a"],["CE",91,100,1473,"Artículos_91_al_100_de_la_Constitución.m4a"],["CE",101,110,1094,"Artículos_101_al_110_de_la_Constitución.m4a"],["CE",111,120,1535,"Artículos_111_a_120_de_la_Constitución.m4a"],["CE",121,130,1438,"Artículos_121_a_130_de_la_Constitución.m4a"],["CE",131,140,1270,"Artículos_131_al_140_de_la_Constitución.m4a"],["CE",141,150,1602,"Trampas_de_los_artículos_141_a_150.m4a"],["CE",151,160,1532,"Artículos_151_a_160_para_Hacienda.m4a"],["CE",161,169,1298,"Artículos_161_al_169_a_examen.m4a"],["L39",1,10,1778,"Artículos_1_al_10_de_la_Ley_39_2015 (1).m4a"],["L39",11,20,1791,"Ley_39_2015_del_artículo_11_al_20.m4a"],["L39",21,30,1402,"21_a_30_39.m4a"],["L39",31,40,1505,"31_a_40_39.m4a"],["L39",41,50,1690,"41_a_50_39.m4a"],["L39",51,60,1585,"Artículos_51_a_60_de_la_Ley_39_2015.m4a"],["L39",61,70,1598,"61_a_70_39.m4a"],["L39",71,80,1083,"71_a_80_39.m4a"],["L39",81,90,1735,"81_a_90_39.m4a"],["L39",91,100,1088,"91_a_100_39.m4a"],["L39",101,110,1116,"101_a_110_39.m4a"],["L39",111,120,1632,"111_a_120_39.m4a"],["L39",121,133,1761,"121_A_133_39.m4a"],["LGT",1,10,1536,"Artículos_1_a_10_de_la_LGT.m4a"],["LGT",11,20,1423,"Artículos_11_a_20_de_la_LGT.m4a"],["LGT",21,30,1553,"Artículos_21_al_30_de_la_LGT.m4a"],["LGT",31,40,1304,"Artículos_31_al_40_de_la_LGT.m4a"],["LGT",41,50,1686,"Artículos_41_a_50_de_la_LGT.m4a"],["LGT",51,60,1501,"Artículos_51_a_60_de_la_LGT.m4a"],["LGT",61,70,1355,"Artículos_61_a_70_de_la_LGT.m4a"],["LGT",71,80,1060,"Artículos_71_a_80_de_la_LGT.m4a"],["LGT",81,90,1138,"Artículos_81_al_90_de_la_LGT.m4a"],["LGT",91,100,1577,"Articulos_91_a_100_de_la_LGT.m4a"],["LGT",101,110,1317,"Artículos_101_a_110_de_la_LGT.m4a"],["LGT",111,120,1411,"Artículos_111_al_120_de_la_LGT.m4a"],["LGT",121,130,986,"Artículos_121_a_130_de_la_LGT.m4a"],["LGT",131,140,1651,"Artículos_131_a_140_de_la_LGT.m4a"],["LGT",141,150,1650,"Articulos_141_a_150_de_la_LGT.m4a"],["LGT",151,160,1885,"Artículos_151_al_160_de_la_LGT.m4a"],["LGT",161,170,1267,"Articulos_161_a_170_de_la_LGT.m4a"],["LGT",171,180,1790,"Articulos_de_171_a_180_de_la_LGT.m4a"],["LGT",181,190,1432,"Articulos_de_181_a_190_de_la_LGT.m4a"],["LGT",191,200,1148,"Artículos_de_191_a_200_de_la_LGT.m4a"],["LGT",201,210,2094,"Articulos_de_201_a_210_de_la_LGT.m4a"],["LGT",211,220,1356,"Artículos_de_211_a_220_de_la_LGT.m4a"],["LGT",221,230,2136,"Artículos_221_a_230_de_la_LGT.m4a"],["LGT",231,240,1581,"Artículos_231_al_240_de_la_LGT.m4a"],["LGT",241,250,1164,"Articulo_241_a_250_de_la_LGT.m4a"],["LGT",251,260,2036,"Articulos_251_al_260_LGT.m4a"],["RGAT",1,10,1316,"Artículos_1_a_10_ter_del_RGAT.m4a"],["RGAT",11,20,1812,"Artículos_11_al_20_del_RGAT.m4a"],["RGAT",21,30,1540,"Articulos_21_al_30_RGAT.m4a"],["RGAT",31,40,1607,"Artículos_31_al_40_del_RGAT.m4a"],["RGAT",41,50,1908,"Artículos_41_a_50_ter_del_RGAT.m4a"],["RGAT",51,60,2066,"Artículos_51_al_60_del_RGAT.m4a"],["RGAT",61,70,1440,"Artículos_61_al_70_del_RGAT.m4a"],["RGAT",71,80,1413,"71_a_80_RGAT.m4a"],["RGAT",81,90,1482,"Los_artículos_81_al_90_del_RGAT.m4a"],["RGAT",91,100,1409,"Articulos_91_al_100_RGAT.m4a"],["RGAT",101,110,1343,"Artículos_101_al_110_del_RGAT.m4a"],["RGAT",111,120,1172,"111_a_120_RGAT.m4a"],["RGAT",121,130,1332,"Articulos_121_a_130_RGAT.m4a"],["RGAT",131,140,1172,"Articulos_131_a_140_RGAT.m4a"],["RGAT",141,150,1219,"141_a_150_RGAT.m4a"],["RGAT",151,160,1786,"151_a_160_RGAT.m4a"],["RGAT",161,170,2059,"Los_artículos_161_al_170_del_RGAT.m4a"],["RGAT",171,180,978,"171_a_180_RGAT.m4a"],["RGAT",181,190,1862,"181_a_190_RGAT.m4a"],["RGAT",191,200,1440,"191_a_200_RGAT.m4a"],["RGAT",201,208,1665,"201_a_208_RGAT.m4a"],["RGR",1,10,1478,"1_a_10_RGR.m4a"],["RGR",11,20,1078,"Artículos_11_al_20_del_RGR.m4a"],["RGR",21,31,1372,"Artículos_21_al_31_del_RGR.m4a"],["RGR",31,40,1558,"31_a_40_RGR.m4a"],["RGR",41,50,1918,"Artículos_41_a_50_del_RGR.m4a"],["RGR",51,60,1870,"51_a_60_RGR.m4a"],["RGR",61,70,1542,"61_A_70_RGR.m4a"],["RGR",71,80,957,"71_a_80_RGR.m4a"],["RGR",81,90,1821,"81_a_90_RGR.m4a"],["RGR",91,100,1298,"91_a_100_RGR.m4a"],["RGR",101,110,1267,"101_a_110_RGR.m4a"],["RGR",111,120,908,"111_A_120_RGR.m4a"],["RGR",121,129,1952,"Artículos_121_a_129_del_RGR.m4a"],["IRPF",1,10,1193,"1_A_10_IRPF.m4a"],["IRPF",11,20,1424,"Artículos_11_al_20_del_IRPF.m4a"],["IRPF",21,30,1897,"21_A_30_IRPF.m4a"],["IRPF",31,40,2180,"31_A_40_IRPF.m4a"],["IRPF",41,50,1170,"41_A_50_IRPF.m4a"],["IRPF",51,60,1104,"51_A_60_IRPF.m4a"],["IRPF",61,70,1398,"61_A_70_IRPF.m4a"],["IRPF",71,80,1335,"71__A_80_IRPF.m4a"],["IRPF",81,90,1591,"81__A_90_IRPF.m4a"],["IRPF",91,100,1468,"Artículos_91_al_100_del_IRPF.m4a"],["IRPF",101,108,1335,"Artículos_101_al_108_del_IRPF.m4a"],["IVA",1,10,1342,"Artículos_1_al_10_de_la_LIVA.m4a"],["IVA",11,20,1555,"11_al_20_IVA.m4a"],["IVA",21,30,1302,"21_al_30_IVA.m4a"],["IVA",31,40,1598,"31_A_40_IVA.m4a"],["IVA",41,50,1846,"41__a_50_IVA.m4a"],["IVA",51,60,1604,"51_al_60_IVA.m4a"],["IVA",61,70,1882,"61__A_70_IVA.m4a"],["IVA",71,80,1249,"71_A_80_IVA.m4a"],["IVA",81,90,1497,"81_A_90_IVA.m4a"],["IVA",91,100,1476,"91__A_100_IVA.m4a"],["IVA",101,110,1682,"101_A_110_IVA.m4a"],["IVA",111,120,1820,"111_A_120_IVA.m4a"],["IVA",121,130,2082,"121_a_130_IVA.m4a"],["IVA",131,140,1700,"131_A_140_IVA.m4a"],["IVA",141,150,1559,"141_A_150_IVA.m4a"],["IVA",151,160,1317,"151_a_160_IVA.m4a"],["IVA",161,171,1658,"161_A_171_IVA.m4a"]];
-// Plan de vueltas de 14 días (lunes a domingo): cada día, los artículos de CE, Ley 39, LGT + RGAT + RGR e IVA + IRPF
-// divididos entre 14, con los audios que les corresponden. Lo no escuchado queda pendiente para recuperarlo por la tarde.
-const TRK = { CE: ['CE'], L39: ['L39'], B3: ['LGT', 'RGAT', 'RGR'], B4: ['IVA', 'IRPF'] };
-const TNAME = { CE: 'CE', L39: 'Ley 39/2015', B3: 'LGT + RGAT + RGR', B4: 'IVA + IRPF' };
-const NDAYS = 14;
-const LBL = { CE: 'CE', L39: 'Ley 39', LGT: 'LGT', RGAT: 'RGAT', RGR: 'RGR', IRPF: 'IRPF', IVA: 'IVA' };
-// el plan anterior (21 dic – 28 feb) sigue guardado en «plan»; el de vueltas de 14 días, en «plan14»
-const plan = Object.assign({ start: '2026-12-28', laps: 5, off: ['2027-01-03'], done: {} }, st.get('plan14', {}));
-const savePlan = () => st.set('plan14', plan);
-const DN = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MN = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ymd(d); };
-const fd = s => { const d = pd(s); return DN[d.getDay()] + ' ' + d.getDate() + ' ' + MN[d.getMonth()]; };
-const fm = sec => { const m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' min' : ''); };
-const ord = v => v + '.ª';
-const today = () => ymd(new Date());
-const endDate = () => addD(plan.start, plan.laps * NDAYS - 1);
-const isOff = s => plan.off.includes(s);
-
-// Reparto fijo de los 14 días, calculado con los artículos de la app.
-// Cada audio va al día con más artículos suyos; un día sin audio propio toma el del día siguiente si cubre la mayoría
-// de sus artículos (ese día siguiente queda como repaso), y si no, queda como día de repaso.
-let SCHED = null;
-function sched() {
-  if (SCHED) return SCHED;
-  SCHED = {};
-  for (const t in TRK) {
-    const list = TRK[t].flatMap(law => LAW[law].arts.map(a => ({ law, a })));
-    const q = Math.floor(list.length / NDAYS), r = list.length % NDAYS, days = [];
-    let p = 0;
-    for (let d = 0; d < NDAYS; d++) { const k = q + (d < r ? 1 : 0); days.push(list.slice(p, p + k)); p += k; }
-    const audioOf = (law, l) => { const n = parseInt(l, 10); return AU.findIndex(x => x[0] === law && n >= x[1] && n <= x[2]); };
-    const cnt = {};
-    days.forEach((ch, d) => ch.forEach(({ law, a }) => { const i = audioOf(law, a.l); if (i < 0) return; (cnt[i] = cnt[i] || {})[d] = (cnt[i][d] || 0) + 1; }));
-    const asg = {};
-    for (const i in cnt) { let best = -1; for (const d in cnt[i]) if (best < 0 || cnt[i][d] > cnt[i][best]) best = +d; asg[i] = best; }
-    const out = days.map((ch, d) => ({ d, arts: ch, au: [], rep: [] }));
-    const order = Object.keys(asg).map(Number).sort((x, y) => TRK[t].indexOf(AU[x][0]) - TRK[t].indexOf(AU[y][0]) || AU[x][1] - AU[y][1]);
-    for (const i of order) out[asg[i]].au.push(i);
-    out.forEach((o, d) => {
-      if (o.au.length || !o.arts.length) return;
-      const cov = {};
-      o.arts.forEach(({ law, a }) => { const i = audioOf(law, a.l); cov[i] = (cov[i] || 0) + 1; });
-      const top = +Object.keys(cov).sort((x, y) => cov[y] - cov[x])[0];
-      if (asg[top] === d + 1) {   // lo adelanto; el día siguiente lo repasa
-        out[d + 1].au = out[d + 1].au.filter(x => x !== top); if (out[d + 1].au.length) out[d + 1].rep.push(top); o.au.push(top); asg[top] = d;
-      } else o.rep.push(top);
-    });
-    SCHED[t] = out;
-  }
-  return SCHED;
-}
-const artRange = arts => {   // «LGT 1–46 · RGAT 1–1»
-  const g = [];
-  for (const { law, a } of arts) { const l = g[g.length - 1]; if (l && l.law === law) l.b = a.l; else g.push({ law, a: a.l, b: a.l }); }
-  return g.map(x => LBL[x.law] + ' ' + x.a + (x.b !== x.a ? '–' + x.b : '')).join(' · ');
-};
-const auTxt = i => LBL[AU[i][0]] + ' ' + AU[i][1] + '–' + AU[i][2];
-function rngTxt(its) {   // «LGT 1–50» · «RGAT 201–208 · RGR 1–40»
-  const g = [];
-  for (const it of its) { const [law, a, b] = AU[it.i], l = g[g.length - 1]; if (l && l.law === law && a <= l.b + 1) l.b = Math.max(l.b, b); else g.push({ law, a, b }); }
-  return g.map(x => LBL[x.law] + ' ' + x.a + '–' + x.b);
-}
-// una fila por bloque: rango · nº de audios y tiempo
-// (los rangos no se parten por dentro: «RGAT 41–70» va siempre entero; en el calendario solo se indica el tiempo)
-const blockRows = (items, short) => Object.keys(TRK).map(t => { const its = items.filter(x => x.t === t); return its.length ? '<div><b>' + rngTxt(its).map(x => '<em>' + esc(x) + '</em>').join(' · ') + '</b><span>' + (its.length > 1 && !short ? its.length + ' audios · ' : '') + fm(its.reduce((a, x) => a + x.sec, 0)) + '</span></div>' : ''; }).join('');
-const key = (v, i) => v + '|' + i;
-
-// fecha de cada día del plan (vuelta v, día d); los días libres pasan su trabajo al día de estudio anterior
-const slotDate = (v, d) => addD(plan.start, (v - 1) * NDAYS + d);
-function workDate(s) { let x = s; for (let g = 0; g < 14 && isOff(x) && x > plan.start; g++) x = addD(x, -1); return x; }
-function slotOf(s) { const n = Math.round((pd(s) - pd(plan.start)) / 864e5); if (n < 0 || n >= plan.laps * NDAYS) return null; return { v: Math.floor(n / NDAYS) + 1, d: n % NDAYS }; }
-// lo que toca en una fecha: su propio día del plan y los días libres que se pasan a ella
-function itemsOn(s) {
-  const S = sched(), slots = [];
-  if (isOff(s)) return { off: true, slots, items: [] };
-  for (let x = s, g = 0; g < 14; g++, x = addD(x, 1)) {
-    if (x !== s && !isOff(x)) break;
-    const sl = slotOf(x); if (sl) slots.push(sl);
-  }
-  const items = [];
-  for (const sl of slots) for (const t in TRK) for (const i of S[t][sl.d].au) items.push({ t, v: sl.v, d: sl.d, i, sec: AU[i][3], done: !!plan.done[key(sl.v, i)] });
-  return { off: false, slots, items };
-}
-// audios de días anteriores a hoy que siguen sin marcar
-function pending() {
-  const tdy = today(), out = [], S = sched();
-  for (let v = 1; v <= plan.laps; v++) for (let d = 0; d < NDAYS; d++) {
-    if (workDate(slotDate(v, d)) >= tdy) return out;
-    for (const t in TRK) for (const i of S[t][d].au) if (!plan.done[key(v, i)]) out.push({ t, v, d, i, sec: AU[i][3], done: false, late: true });
-  }
-  return out;
-}
-const lapAudios = () => { const S = sched(); let n = 0; for (const t in TRK) for (const o of S[t]) n += o.au.length; return n; };
-const lapSec = () => { const S = sched(); let s = 0; for (const t in TRK) for (const o of S[t]) for (const i of o.au) s += AU[i][3]; return s; };
-const doneIn = v => Object.keys(plan.done).filter(k => +k.split('|')[0] === v).length;
-const doneSec = () => Object.keys(plan.done).reduce((s, k) => s + AU[+k.split('|')[1]][3], 0);
-const phase = () => { const t = today(); return t < plan.start ? 'antes' : t > endDate() ? 'simulacros' : 'vueltas'; };
-let ARTS = null;
-function arts(i) {   // artículos de cada audio (incluye los bis y ter) e índice del primero
-  if (!ARTS) ARTS = AU.map(([law, a, b]) => {
-    const L = LAW[law], list = L ? L.arts.filter(x => { const n = parseInt(x.l, 10); return n >= a && n <= b; }) : [];
-    return { n: list.length, i: list.length ? list[0].i : 0 };
-  });
-  return ARTS[i];
-}
-
-function renderPlanCard() {
-  const b = $('#plan');
-  if (!b) return;
-  const ph = phase(), tdy = today();
-  if (ph === 'simulacros') {
-    b.innerHTML = '<small><span>Fase de simulacros</span><em>desde el ' + esc(fd(addD(endDate(), 1))) + '</em></small><b>2 simulacros de 80 preguntas cada mañana</b><i>Tiempo real del examen: 1 h 30 min cada uno</i>';
-    b.hidden = false; return;
-  }
-  const pend = ph === 'vueltas' ? pending() : [];
-  if (ph === 'vueltas' && isOff(tdy)) {
-    b.innerHTML = '<small><span>Hoy · día libre</span><em>' + (pend.length ? pend.length + ' pendientes' : 'al día') + '</em></small><b>Su trabajo se hizo el ' + esc(fd(workDate(tdy))) + '</b><i>Mañana sigues con el plan</i>';
-    b.hidden = false; return;
-  }
-  const s = ph === 'antes' ? plan.start : tdy, on = itemsOn(s);
-  const sl = on.slots[0] || slotOf(s), hechos = on.items.filter(x => x.done).length;
-  b.innerHTML = '<small><span>' + (s === tdy ? 'Hoy' : esc(fd(s))) + ' · ' + (sl ? ord(sl.v) + ' vuelta, día ' + (sl.d + 1) + (on.slots.length > 1 ? ' y ' + (on.slots[on.slots.length - 1].d + 1) : '') + ' de 14' : '') + '</span><em>' + hechos + ' de ' + on.items.length + '</em></small>' +
-    '<div class="pl-cl">' + blockRows(on.items) + '</div>' +
-    '<i>' + esc('Total ' + fm(on.items.reduce((a, x) => a + x.sec, 0)) + (pend.length ? ' · ' + pend.length + (pend.length === 1 ? ' audio pendiente' : ' audios pendientes') + ' para la tarde' : '')) + '</i>' +
-    '<div class="pg"><span style="width:' + (on.items.length ? hechos / on.items.length * 100 : 0).toFixed(1) + '%"></span></div>';
-  b.hidden = false;
-}
-
-function auRow(it) {
-  const [law, a, b, sec, file] = AU[it.i], ar = arts(it.i), k = key(it.v, it.i);
-  const when = plan.done[k] ? '<span class="when">Marcado el ' + esc(fd(plan.done[k])) + '</span>' : (it.late ? '<span class="when">Del ' + esc(fd(workDate(slotDate(it.v, it.d)))) + '</span>' : '');
-  return '<div class="au"><button class="ck" data-pk="' + k + '" aria-pressed="' + !!plan.done[k] + '" aria-label="' + (plan.done[k] ? 'Desmarcar ' : 'Marcar como escuchado ') + esc(LBL[law] + ' ' + a + '–' + b) + '"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></button>' +
-    '<div class="ai"><b>' + esc(LBL[law] + ' ' + a + '–' + b) + '</b><span>' + fm(sec) + ' · ' + (ar.n === 1 ? '1 artículo' : ar.n + ' artículos') + ' · ' + ord(it.v) + ' vuelta</span><small>' + esc(file) + '</small>' + when + '</div>' +
-    '<button class="op" data-go="' + law + '|' + ar.i + '">Leer</button></div>';
-}
-function dayBlock(s, title) {
-  const on = itemsOn(s), S = sched();
-  let h = '<div class="pl-h"><h3>' + title + '</h3><span>' + fm(on.items.reduce((a, x) => a + x.sec, 0)) + '</span></div>';
-  for (const t in TRK) {
-    const its = on.items.filter(x => x.t === t);
-    const art = on.slots.map(sl => artRange(S[t][sl.d].arts)).join(' · ');
-    const rep = on.slots.flatMap(sl => S[t][sl.d].rep);
-    h += '<div class="pl-g"><div class="pl-gt"><b>' + TNAME[t] + '</b><span>' + esc(art) + '</span></div>' +
-      its.map(auRow).join('') + (rep.length ? '<p class="pl-ok">Repaso: ' + esc(rep.map(auTxt).join(' · ')) + (its.length ? '' : ' (sin audio nuevo este día)') + '</p>' : (its.length ? '' : '<p class="pl-ok">Sin audios este día.</p>')) + '</div>';
-  }
-  return h;
-}
-
-let planUndo = null, planArm = 0;   // copia para deshacer «Borrar todo lo marcado» y confirmación en dos toques
-function planHTML() {
-  const ph = phase(), tdy = today(), END = endDate(), nLap = lapAudios();
-  const cur = ph === 'vueltas' ? slotOf(tdy) : null, pend = ph === 'vueltas' ? pending() : [];
-  const nDone = Object.keys(plan.done).length;
-  let h = '<div class="pl-st">' +
-    '<div><span>' + (cur ? 'Hoy' : ph === 'antes' ? 'Empiezas' : 'Vueltas') + '</span><b>' + (cur ? ord(cur.v) + ' vuelta · día ' + (isOff(tdy) ? (cur.d + 1) + ' (libre)' : itemsOn(tdy).slots.map(x => x.d + 1).join(' y ')) : ph === 'antes' ? fd(plan.start) : 'Terminadas') + '</b><small>' + plan.laps + ' vueltas de 14 días<br>del ' + fd(plan.start) + ' al ' + fd(END) + '</small></div>' +
-    '<div><span>Escuchados</span><b>' + nDone + ' de ' + nLap * plan.laps + '</b><small>' + fm(doneSec()) + ' de ' + fm(lapSec() * plan.laps) + '<br>' + fm(lapSec()) + ' por vuelta</small></div></div>';
-  if (ph === 'simulacros') h += '<p class="pl-msg">Desde el ' + fd(addD(END, 1)) + ', fase de simulacros: 2 simulacros de 80 preguntas cada mañana, con el tiempo real del examen (1 h 30 min cada uno).</p>';
-  else if (pend.length) h += '<p class="pl-msg bad">Tienes ' + pend.length + (pend.length === 1 ? ' audio pendiente' : ' audios pendientes') + ' (' + fm(pend.reduce((a, x) => a + x.sec, 0)) + '). Recupéralos por la tarde: ese día, sin simulacro ni segundo ejercicio.</p>';
-  else if (ph === 'vueltas') h += '<p class="pl-msg">Vas al día. Tarde: de 14 a 16, simulacro de 80 preguntas en 1 hora; de 16 a 20, segundo ejercicio.</p>';
-  else h += '<p class="pl-msg">Empiezas el ' + fd(plan.start) + '. Cada día tiene sus artículos y sus audios; marca cada audio al terminarlo. Lo que no escuches queda pendiente para recuperarlo por la tarde.</p>';
-  if (ph === 'vueltas' && isOff(tdy)) h += '<p class="pl-msg">Hoy es día libre: su trabajo se hace el ' + fd(workDate(tdy)) + '.</p>';
-  else if (ph !== 'simulacros') {
-    const s = ph === 'antes' ? plan.start : tdy, on = itemsOn(s);
-    const tl = (s === tdy ? 'Hoy' : 'Primer día') + ' · ' + fd(s) + (on.slots.length ? ' · día ' + on.slots.map(x => x.d + 1).join(' y ') : '');
-    h += dayBlock(s, tl);
-  }
-  if (pend.length) h += '<div class="pl-h"><h3>Pendientes</h3><span>para recuperar por la tarde</span></div>' +
-    (pend.length > 8 ? '<details class="pl-g pl-mk"><summary>Ver los ' + pend.length + ' audios pendientes</summary>' + pend.map(auRow).join('') + '</details>' : '<div class="pl-g">' + pend.map(auRow).join('') + '</div>');
-  // vueltas
-  h += '<div class="pl-h"><h3>Vueltas</h3><span>' + nLap + ' audios por vuelta</span></div><div class="pl-g" style="padding:2px 8px"><table class="vt">';
-  for (let v = 1; v <= plan.laps; v++) {
-    const a = slotDate(v, 0), b = slotDate(v, NDAYS - 1), n = doneIn(v);
-    h += '<tr class="' + (b < tdy ? 'past' : '') + (b < tdy && n < nLap ? ' late' : '') + '"><td>' + ord(v) + ' vuelta<br><small style="color:var(--muted)">' + fd(a) + ' – ' + fd(b) + '</small></td><td>' + n + ' / ' + nLap + '</td></tr>';
-  }
-  h += '<tr><td>Simulacros<br><small style="color:var(--muted)">desde el ' + fd(addD(END, 1)) + '</small></td><td>2 cada mañana</td></tr></table></div>';
-  // calendario: de hoy hasta el final de la vuelta siguiente
-  const from = ph === 'antes' ? plan.start : tdy, until = (() => { const c = slotOf(from); return c ? slotDate(Math.min(plan.laps, c.v + 1), NDAYS - 1) : END; })();
-  if (ph !== 'simulacros') {
-    h += '<div class="pl-h"><h3>Calendario</h3><span>Toca «Libre» y ese día se hace el día anterior</span></div><div class="pl-g" style="padding:0 6px">';
-    for (let s = from; s <= until; s = addD(s, 1)) {
-      const on = itemsOn(s), sl = slotOf(s), p = fd(s).split(' ');
-      const all = on.items;
-      h += '<div class="dy' + (on.off ? ' off' : '') + (sl && sl.d === NDAYS - 1 ? ' end' : '') + '"><div class="d"><b>' + p[0] + ' ' + p[1] + '</b>' + p[2] + '</div>' +
-        (on.off ? '<div class="c">Libre (se hace el ' + esc(fd(workDate(s))) + ')</div><button class="lb" data-off="' + s + '">Quitar</button>'
-          : '<div class="c"><b>' + esc(on.slots.map(x => 'Día ' + (x.d + 1)).join(' + ')) + '</b>' + (on.slots.length > 1 ? '<em>día doble</em>' : '') + (sl && sl.d === NDAYS - 1 ? '<em>fin de la ' + ord(sl.v) + ' vuelta</em>' : '') + '<div class="pl-cl sm">' + blockRows(all, true) + '</div><span>Total ' + fm(all.reduce((a, x) => a + x.sec, 0)) + ' · ' + all.filter(x => x.done).length + ' de ' + all.length + ' hechos</span></div>' +
-            (s === tdy || s === plan.start ? '<span></span>' : '<button class="lb" data-off="' + s + '">Libre</button>')) + '</div>';
-    }
-    h += '</div>';
-  }
-  // audios marcados
-  h += '<div class="pl-h"><h3>Audios marcados</h3><span>' + (nDone ? 'toca el círculo para desmarcar' : '') + '</span></div>';
-  if (planUndo) h += '<button class="pl-undo" data-undo="1">Deshacer el borrado (' + planUndo.n + ' audios)</button>';
-  if (!nDone) h += '<div class="pl-g"><p class="pl-ok">No hay ningún audio marcado.</p></div>';
-  else {
-    const ks = Object.keys(plan.done).sort((a, b) => plan.done[b].localeCompare(plan.done[a]) || b.localeCompare(a));
-    h += '<details class="pl-g pl-mk"><summary>Ver los ' + nDone + ' audios marcados</summary>' + ks.map(k => { const [v, i] = k.split('|').map(Number); return auRow({ v, i, d: 0 }); }).join('') + '</details>';
-  }
-  // ajustes
-  h += '<div class="pl-h"><h3>Ajustes</h3><span></span></div><div class="pl-g" style="padding:12px"><div class="pl-cfg">' +
-    '<div class="pl-row"><span>Empiezo el (lunes)</span><input type="date" data-date="start" value="' + plan.start + '"></div>' +
-    '<div class="pl-row"><span>Vueltas</span><div class="fsz"><button data-laps="-1" aria-label="Una vuelta menos">−</button><output>' + plan.laps + '</output><button data-laps="1" aria-label="Una vuelta más">+</button></div></div>' +
-    '<div><span style="font-size:13px;color:var(--muted)">Días libres (su trabajo se hace el día anterior; toca para quitar)</span><div class="pl-off" style="margin-top:6px">' +
-    (plan.off.length ? plan.off.slice().sort().map(d => '<button data-off="' + d + '">' + fd(d) + ' ✕</button>').join('') : '<span style="font-size:13px;color:var(--muted)">Ninguno</span>') + '</div></div>' +
-    '<p class="hint" style="margin:0">Tu progreso se guarda en este móvil. Si borras los datos de la app o del navegador, se pierde. Las marcas del plan anterior (21 dic – 28 feb) siguen guardadas aparte.</p>' +
-    (nDone ? '<button class="pl-reset" data-reset="1">Borrar todo lo marcado</button>' : '') + '</div></div>';
-  return h;
-}
-function openPlan(keep) {
-  if (!keep) planUndo = null;
-  const sub = () => plan.laps + ' vueltas de 14 días · del ' + fd(plan.start) + ' al ' + fd(endDate());
-  const html = head('Plan de audios', sub()) + '<div class="pl-wrap" id="plw">' + planHTML() + '</div>';
-  if (keep && !sheet.hidden && $('#plw')) {
-    const y = $('#plw').scrollTop;
-    $('#plw').innerHTML = planHTML(); $('#plw').scrollTop = y;
-    $('#shc .shh p').textContent = sub();
-  } else openSheet(html);
-  renderPlanCard();
-}
-shc.addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b || !$('#plw')) return;
-  if (b.dataset.pk) {
-    const k = b.dataset.pk;
-    if (plan.done[k]) delete plan.done[k]; else plan.done[k] = today();
-    savePlan(); openPlan(true);
-  } else if (b.dataset.off) {
-    const d = b.dataset.off, i = plan.off.indexOf(d);
-    if (i >= 0) plan.off.splice(i, 1); else plan.off.push(d);
-    savePlan(); openPlan(true); toast(i >= 0 ? fd(d) + ': vuelve a ser día de estudio' : fd(d) + ': libre; se hace el ' + fd(workDate(d)));
-  } else if (b.dataset.laps) {
-    plan.laps = Math.max(1, Math.min(10, plan.laps + +b.dataset.laps));
-    savePlan(); openPlan(true);
-  } else if (b.dataset.reset) {
-    // los cuadros de confirmación del navegador no se muestran dentro del artefacto: se confirma con un segundo toque
-    const n = Object.keys(plan.done).length;
-    if (!b.classList.contains('armed')) {
-      b.classList.add('armed'); b.textContent = 'Toca otra vez para borrar ' + n + (n === 1 ? ' audio marcado' : ' audios marcados');
-      clearTimeout(planArm); planArm = setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = 'Borrar todo lo marcado'; } }, 5000);
-    } else {
-      clearTimeout(planArm);
-      planUndo = { done: JSON.parse(JSON.stringify(plan.done)), n };
-      plan.done = {}; savePlan(); openPlan(true); toast(n === 1 ? 'Borrado 1 audio marcado' : 'Borrados ' + n + ' audios marcados');
-    }
-  } else if (b.dataset.undo) {
-    if (planUndo) { plan.done = planUndo.done; const n = planUndo.n; planUndo = null; savePlan(); openPlan(true); toast(n === 1 ? 'Recuperado 1 audio marcado' : 'Recuperados ' + n + ' audios marcados'); }
-  }
-});
-shc.addEventListener('change', e => {
-  const inp = e.target.closest('[data-date]');
-  if (!inp || !inp.value) return;
-  plan[inp.dataset.date] = inp.value; savePlan(); openPlan(true);
-});
-$('#plan').addEventListener('click', () => openPlan(false));
 
 Promise.all([loadData(), loadComp(), loadDoce()]).then(([recs, comp, doce]) => {
   setup(recs);
