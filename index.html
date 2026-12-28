@@ -764,8 +764,9 @@ const HL = {};
 const fnv = s => { let h = 0x811c9dc5; for (let k = 0; k < s.length; k++) { h ^= s.charCodeAt(k); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
 function setHL(list) { for (const r of list) HL[r.a + '|' + r.l] = r; }
 function applyStrategic(p, L, i) {
-  const e = HL[L.arts[i].a + '|' + L.arts[i].l], body = p.querySelector('.abody');
+  let e = HL[L.arts[i].a + '|' + L.arts[i].l]; const body = p.querySelector('.abody');
   if (!prefs.sx || !e || !body) return;
+  if (e.alt && fnv(body.textContent) === e.alt.h) e = e.alt;
   if (fnv(body.textContent) !== e.h) { console.warn('Subrayado no aplicado: el texto de ' + L.sig + ' ' + L.arts[i].l + ' ha cambiado'); return; }
   const col = e.s.filter(x => x[2] < 5), key = e.s.filter(x => x[2] === 5);
   const w = D.createTreeWalker(body, NodeFilter.SHOW_TEXT), nodes = [];
@@ -798,7 +799,7 @@ async function loadHL() {
   } catch (e) { console.warn('Subrayado estratégico no disponible', e); }
 }
 /* ---------- subrayado del usuario (se guarda por posición en el texto, sin modificarlo) ---------- */
-const mkKey = (L, a) => a.a + '|' + a.l;
+const mkKey = (L, a) => a.a + '|' + a.l + (a.antes ? '@' + a.antes.hasta : '');
 function applyMarks(p, L, i) {
   const list = marks[mkKey(L, L.arts[i])], body = p.querySelector('.abody');
   if (!list || !list.length || !body) return;
@@ -1482,7 +1483,7 @@ function cambiaDe(a) {
   const n = new Date(), hoy = '' + n.getFullYear() + String(n.getMonth() + 1).padStart(2, '0') + String(n.getDate()).padStart(2, '0');
   if (hoy < a.nueva.desde) return;
   a.antes = { hasta: a.nueva.desde, b: a.b };
-  a.b = a.nueva.b; a.t = a.nueva.t; a.fv = a.nueva.desde; delete a.nueva;
+  a.b = a.nueva.b; a.t = a.nueva.t; a.fv = a.nueva.desde; delete a.nueva; delete a.fut;
 }
 function buildDoce(d) {
   if (!d) return;
@@ -1492,6 +1493,8 @@ function buildDoce(d) {
     else { cambiaDe(r); const L = LAW[r.a]; r.i = L.arts.length; L.arts.push(r); const s = slugify(L.sig + '-' + r.l); if (!SLUG[s]) SLUG[s] = [L.id, r.i]; }
   }
   const art = (law, lab) => { const L = LAW[law], i = L ? L.arts.findIndex(a => a.l === lab) : -1; if (i < 0) console.warn('12 días: falta ' + law + ' ' + lab); return i < 0 ? null : L.arts[i]; };
+  // las complementarias de «Leyes» con redacción futura cambian también al llegar su fecha
+  for (const L of LAWS) if (L.grp === 'comp') L.arts.forEach(cambiaDe);
   for (const x of d.dias) {
     if (!x.bloques) continue;
     const V = { k: 'law', id: 'D' + x.n, dia: x.n, virt: 1, grp: 'doce', sig: 'Día ' + x.n, short: x.fin, ref: x.fin, title: 'Día ' + x.n + ' · ' + x.fin, h: [], arts: [], upd: d.ver, boe: '' };
@@ -1578,12 +1581,18 @@ function dSup(x) {
       s.pregs.map(q => '<div class="dpre"><b>Pregunta ' + q.n + '</b>' + ps(q.t) + '</div>').join('') + '</div>').join('');
 }
 const RUTINA = [['0:00-0:20', 'Recuerdo sin mirar (3 dudas)'], ['0:20-1:15', 'Tributario I: LGT / REGLAMENTOS'], ['1:20-2:15', 'Tributario II'], ['2:20-3:20', 'IVA o IRPF, con un ejemplo'], ['3:25-4:05', 'Constitución o LEY 39'], ['4:10-4:25', 'Otras materias'], ['4:25-4:45', '6 preguntas test en 7 minutos y corregir'], ['4:45-5:00', 'Práctica escrita']];
+// los días que dan 20 minutos más a impuestos cambian dos franjas del horario
+function rutina(x) {
+  const imp = x.bloques.find(b => b.n === 'IRPF / IVA');
+  if (!imp || imp.min !== 80) return RUTINA;
+  return RUTINA.map((r, i) => i === 3 ? ['2:20-3:40', r[1]] : i === 4 ? ['3:45-4:05', r[1]] : r);
+}
 function dRep(x) {
   const dias = x.repaso.d.split(' ').map(s => [parseInt(s, 10), s.endsWith('*')]);
   return '<h3>Antes de empezar<small>Recupera sin mirar</small></h3><div class="dbox"><b>' + esc(x.repaso.q) + '</b></div><h3>Días que toca repasar</h3><div class="dref">' +
     dias.map(([n, ant]) => '<button data-go-dia="' + n + '">Día ' + n + (ant ? ' (vuelta anterior)' : '') + '</button>').join('') +
     '</div><p class="cx-intro" style="margin-top:12px">Las preguntas falladas se repiten a los 2, 4 y 8 días.</p><h3>Jornada de 5 horas</h3><div class="dbox"><table class="dtab">' +
-    RUTINA.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table></div>';
+    rutina(x).map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table></div>';
 }
 const DRENDER = { art: dArt, conc: dConc, temas: dTemas, test: dTest, sup: dSup, rep: dRep };
 const diaScroll = {};
