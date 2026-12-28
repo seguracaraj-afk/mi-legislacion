@@ -98,16 +98,74 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .srcq a{color:inherit}
 .srcq.srcn{margin-top:.6em;border-top:0;padding-top:0}
 </style>
+<style>
+/* ---------- 12 días ---------- */
+.htabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px;margin:12px 0 6px;box-shadow:var(--sh)}
+.htabs button{flex:1;min-height:46px;border-radius:12px;font-size:16px;font-weight:500;color:var(--ink2)}
+.htabs button[aria-selected=true]{background:var(--nv);color:#fff;font-weight:600}
+#home.t12 #cont,#home.t12 #grid,#home.t12 #comp,#home.t12 .foot,#home:not(.t12) #doceh{display:none!important}
+.d-hoy{margin:14px 2px 10px;font-size:14px;color:var(--muted)}
+.d-list{display:grid;gap:10px}
+@media(min-width:720px){.d-list{grid-template-columns:1fr 1fr}}
+.d-card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--sh)}
+.d-card:active{background:var(--nvs)}
+.d-card>span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--nvs);color:var(--nvi);font:700 21px var(--serif)}
+.d-card b{display:block;font:600 17px/1.3 var(--serif);color:var(--ink)}
+.d-card i{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.d-card em{font-style:normal;font-size:12px;font-weight:600;color:var(--nvi);white-space:nowrap}
+.d-card.hoy{border:2px solid var(--nvi)}
+.d-card.libre>span{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+#dia .rbar{grid-template-columns:48px minmax(0,1fr) 48px}
+#diat{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;justify-content:safe center}
+#diat button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:14.5px}
+#diat button[aria-selected=true]{background:var(--nv);color:#fff;border-color:transparent;font-weight:600}
+#diam{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dw{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(56px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-size:15.5px;line-height:1.55}
+.dw h3{margin:22px 2px 8px;font:700 18px/1.3 var(--serif)}
+.dw h3 small{display:block;font:500 12.5px var(--sans);color:var(--muted)}
+.dbtn{display:block;width:100%;min-height:50px;border-radius:14px;background:var(--nv);color:#fff;font-weight:600;font-size:16px}
+.dbtn.sec{background:var(--card);color:var(--nvi);border:1px solid var(--line);margin-top:10px}
+.dbtn[aria-pressed=true].sec{background:var(--nvs)}
+.dbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;box-shadow:var(--sh)}
+.dbox>b{display:block;font:600 16px/1.35 var(--serif)}
+.dbox p{margin:.55em 0 0}
+.dbox small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:4px}
+details.dgr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.dgr summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:50px;padding:6px 15px;cursor:pointer;font-weight:600;list-style:none}
+details.dgr summary::-webkit-details-marker{display:none}
+details.dgr summary small{font-weight:400;font-size:12.5px;color:var(--muted);white-space:nowrap}
+details.dgr summary small::after{content:' ▾'}
+details.dgr[open] summary small::after{content:' ▴'}
+details.dgr .rows{border-top:1px solid var(--line);padding:2px 6px}
+.dref{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dref span{font-size:12px;color:var(--muted);width:100%}
+.dref button{min-height:36px;min-width:44px;padding:0 10px;border-radius:10px;background:var(--nvs);color:var(--nvi);font:600 13.5px var(--sans)}
+.dq .opt{display:grid;grid-template-columns:24px 1fr;gap:6px;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);line-height:1.45;font-size:15px;color:var(--ink)}
+.dq .opt b{color:var(--muted)}
+.dq .opt.ok{border-color:#2e8b57;background:rgba(46,139,87,.16)}
+.dq .opt.ko{border-color:#c2443a;background:rgba(194,68,58,.15)}
+.dmark{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;background:var(--bg);padding:8px 2px 10px;font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.dsup p{text-align:left}
+.dsup summary{cursor:pointer;color:var(--nvi);font-weight:600;min-height:36px;padding-top:8px}
+.dpre{border-left:3px solid var(--nvi);padding-left:12px;margin-top:12px}
+.dtab{width:100%;border-collapse:collapse;font-size:14px}
+.dtab td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top}
+.dtab td:first-child{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;padding-right:12px}
+.nueva{margin-top:1em;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:4px 14px 10px;font-size:.92em}
+.nueva summary{cursor:pointer;min-height:40px;padding-top:9px;color:var(--nvi);font:600 14px var(--sans)}
+.dsup pre{overflow-x:auto;margin:.7em 0 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:12px/1.5 ui-monospace,Consolas,monospace}
+</style>
 <section id="home" class="view" hidden aria-label="Inicio">
   <div class="hw">
     <div class="ht">
       <div><h1>Mi Legislación</h1><p class="hs" id="hsub"></p></div>
       <button class="ib" id="hset" aria-label="Ajustes de lectura">Aa</button>
     </div>
+    <div class="htabs" role="tablist"><button role="tab" data-tab="leyes">Leyes</button><button role="tab" data-tab="doce">12 días</button></div>
     <button id="cont" hidden></button>
-    <button id="plan" hidden aria-label="Abrir el plan de audios"></button>
-    <div class="grid" id="grid"></div>
+        <div class="grid" id="grid"></div>
     <section id="comp" hidden aria-label="Legislación complementaria"></section>
+    <div id="doceh"><p class="d-hoy" id="dhead"></p><div class="d-list" id="dlist"></div><button id="plan" hidden aria-label="Abrir el plan de audios"></button></div>
     <p class="foot">Texto literal de los textos consolidados del «BOE» incluidos en el documento de estudio. Notas editoriales del BOE no incluidas.</p>
   </div>
 </section>
@@ -337,6 +395,10 @@ mark.h0{background:var(--hy)}mark.h1{background:var(--hg)}mark.h2{background:var
   <div class="rbar"><button class="ib" id="cxback" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rmid"><span id="cxt1" style="font-weight:700;font-size:15.5px"></span><span id="cxt2" style="font-size:12.5px;color:var(--muted)"></span></div><span></span></div>
   <main id="cxm"></main>
 </section>
+<section id="dia" class="view" hidden aria-label="Jornada de estudio">
+  <div class="rbar"><button class="ib" id="diaback" aria-label="Volver"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rmid"><span id="diat1" style="font-weight:700;font-size:15.5px"></span><span id="diat2" style="font-size:12.5px;color:var(--muted)"></span></div><span></span></div>
+  <div id="diat" role="tablist"></div><main id="diam"></main>
+</section>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="hlbar" role="toolbar" aria-label="Subrayar" hidden><button data-hl="0" aria-label="Subrayar en amarillo"><i style="background:#ffd84d"></i></button><button data-hl="1" aria-label="Subrayar en verde"><i style="background:#8fd18a"></i></button><button data-hl="2" aria-label="Subrayar en azul"><i style="background:#8db7f0"></i></button><button data-hl="3" aria-label="Subrayar en rosa"><i style="background:#f29bb8"></i></button><button data-hl="x" class="x">Quitar</button></div>
 
@@ -540,7 +602,7 @@ const ownL = (L, a) => (L && L.virt && LAW[a.a]) || L;          // norma de orig
 const labOf = (L, a) => L.virt ? a.a + '|' + a.l : a.l;          // etiqueta única dentro de la norma de lectura
 const findLab = (L, lab) => L.arts.findIndex(a => labOf(L, a) === lab);
 function buildComp() {
-  const C = LAWS.filter(L => L.grp);
+  const C = LAWS.filter(L => L.grp === 'comp');
   if (!C.length) return;
   const V = { k: 'law', id: VC, sig: 'LC', short: 'Legislación complementaria', ref: C.length + ' normas · ' + CBLK.length + ' bloques', title: 'Legislación complementaria',
     virt: 1, grp: 'virt', h: [], arts: [], upd: C[0].upd, boe: '', blk: [] };
@@ -552,8 +614,8 @@ function buildComp() {
   LAW[VC] = V;
 }
 // referencias guardadas a una norma complementaria concreta (versión anterior) → lectura unificada
-const toVC = (law, label) => (LAW[law] && LAW[law].grp && LAW[law].grp !== 'virt' && LAW[VC]) ? [VC, law + '|' + label] : [law, label];
-const MAIN = () => LAWS.filter(L => !L.grp), COMP = () => LAWS.filter(L => L.grp && !L.virt);
+const toVC = (law, label) => (LAW[law] && LAW[law].grp === 'comp' && LAW[VC]) ? [VC, law + '|' + label] : [law, label];
+const MAIN = () => LAWS.filter(L => !L.grp), COMP = () => LAWS.filter(L => L.grp === 'comp');
 async function loadComp() {
   try {
     const inl = D.getElementById('comp-data');
@@ -632,7 +694,7 @@ function articleH(L, i) {
     '<header class="ahead"><h1 class="anum">' + esc(a.n) + '</h1>' + (a.t ? '<h2 class="atit">' + esc(a.t) + '</h2>' : '') + examH(O, a) + '</header>' +
     '<div class="tools"><button data-act="gaps" aria-pressed="' + gapsOn + '">' + ICO.gap + 'Huecos</button>' +
     (cxCount(L, a) ? '<button data-act="cx" class="cxt-b">' + ICX.cx + 'Conceptos (' + cxCount(L, a) + ')</button>' : '') + '</div>' + topNoteH(O, a) +
-    '<div class="abody">' + bodyH(O, a) + '</div>' + srcH(O, a) + '</article>';
+    '<div class="abody">' + bodyH(O, a) + '</div>' + nuevaH(a) + srcH(O, a) + '</article>';
 }
 
 /* ---------- vistas ---------- */
@@ -717,7 +779,12 @@ const NOTAS7 = {
  "IRPF|23": "Las reducciones del apartado 2 se reestructuraron con el Real Decreto-ley 29/2026 (convalidado; redacción vigente desde el 8/10/2026). Preguntas de exámenes anteriores, como la 2023 n.º 53 (reducción del 90 %), se basaban en la redacción de la Ley 12/2023: hoy el 90 % exige también que el arrendador no sea gran tenedor y que no se den los supuestos del 100 % o del 95 %."
 };
 // nota aclaratoria que debe verse antes del texto (también en modo Huecos): las de NOTAS7 que empiezan por «!»
+const fdia = f => f.slice(6, 8) + '/' + f.slice(4, 6) + '/' + f.slice(0, 4);
+const verH = (t, b) => '<details class="nueva"><summary>' + t + '</summary><div>' + b.map(blockH).join('') + '</div></details>';
+const nuevaH = a => a.nueva ? verH('Texto aplicable desde el ' + fdia(a.nueva.desde), a.nueva.b) : a.antes ? verH('Texto anterior al ' + fdia(a.antes.hasta), a.antes.b) : '';
 function topNoteH(L, a) {
+  if (a.antes) return '<p class="srcq"><b>Ojo:</b> este artículo cambió el ' + fdia(a.antes.hasta) + '. Arriba está el texto nuevo; el anterior, al final.</p>';
+  if (a.nueva) return '<p class="srcq"><b>Ojo:</b> este artículo cambia el ' + fdia(a.nueva.desde) + '. Arriba está el texto vigente hoy; el nuevo, al final.</p>';
   const n = !L.grp && NOTAS7[L.id + '|' + a.l];
   return n && n[0] === '!' ? '<p class="srcq"><b>Nota aclaratoria:</b> ' + esc(n.slice(1)) + '</p>' : '';
 }
@@ -730,7 +797,7 @@ function srcH(L, a) {
 }
 function showHome() {
   closeSheet();
-  reader.hidden = true; cxv.hidden = true; home.hidden = false; cur = null; cxCur = null; cxRet = null; cxArt = null;
+  reader.hidden = true; cxv.hidden = true; diav.hidden = true; home.hidden = false; cur = null; cxCur = null; cxRet = null; cxArt = null;
   renderHome(); cxRetBtn();
 }
 
@@ -828,7 +895,7 @@ function setMark(key, s, e, c) {   // c = null: quitar
 }
 function updateBar() {
   const L = LAW[cur.law], a = L.arts[cur.i], n = L.arts.length;
-  $('#rsig').textContent = L.virt ? 'LC · ' + ownL(L, a).sig : L.sig;
+  $('#rsig').textContent = L.virt ? (L.dia ? L.sig : 'LC') + ' · ' + ownL(L, a).sig : L.sig;
   $('#rpos').textContent = (cur.i + 1) + ' de ' + n;
   $('#rprog').style.width = ((cur.i + 1) / n * 100) + '%';
   $('#rprev').disabled = cur.i === 0;
@@ -841,11 +908,11 @@ function updateBar() {
 }
 function persist(y) {
   const L = LAW[cur.law], a = L.arts[cur.i];
-  pos[L.id] = labOf(L, a); if (L.virt) pos[a.a] = a.l; st.set('pos', pos);
+  pos[L.id] = labOf(L, a); if (L.virt && !L.dia) pos[a.a] = a.l; st.set('pos', pos);
   last = { law: L.id, label: labOf(L, a), y: y || 0 }; st.set('last', last);
 }
 function setHash() {
-  const L = LAW[cur.law], a = L.arts[cur.i], h = '#' + slugOf(ownL(L, a), a);
+  const L = LAW[cur.law], a = L.arts[cur.i], h = '#' + hashOf(L, a);
   if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) {} }
 }
 function show(lawId, i, y) {
@@ -861,7 +928,7 @@ function show(lawId, i, y) {
 let hinted = st.get('hint', false);
 function openReader(lawId, i, y) {
   closeSheet();
-  home.hidden = true; cxv.hidden = true; cxCur = null; reader.hidden = false;
+  home.hidden = true; cxv.hidden = true; diav.hidden = true; cxCur = null; reader.hidden = false;
   show(lawId, i, y); cxRetBtn();
   if (!hinted) { hinted = true; st.set('hint', true); toast('Desliza para cambiar de artículo'); }
 }
@@ -872,7 +939,7 @@ function openLaw(lawId, label, y) {
   if (i < 0) i = 0;
   fromHome = true;
   pendingY = y || 0;
-  const h = '#' + slugOf(ownL(L, L.arts[i]), L.arts[i]);
+  const h = '#' + hashOf(L, L.arts[i]);
   if (location.hash === h) route(); else location.hash = h;
 }
 let pendingY = 0;
@@ -1121,7 +1188,8 @@ function openIndexVC() {
   if (c) list.scrollTop = Math.max(0, c.offsetTop - list.clientHeight / 2 + 30);
 }
 function openIndex(lawId) {
-  if (lawId === VC || (LAW[lawId] && LAW[lawId].grp && LAW[VC])) return openIndexVC();
+  if (LAW[lawId] && LAW[lawId].dia) return openIndexDia(lawId);
+  if (lawId === VC || (LAW[lawId] && LAW[lawId].grp === 'comp' && LAW[VC])) return openIndexVC();
   const L = LAW[lawId];
   const curI = cur && cur.law === lawId ? cur.i : (pos[lawId] != null ? L.arts.findIndex(a => a.l === pos[lawId]) : -1);
   let prev = [], out = [];
@@ -1229,7 +1297,7 @@ const ICX = {
 };
 const cxSlug = lawId => 'cx-' + slugify(LAW[lawId].sig);
 const cxLawOf = {};
-function cxRoutes() { for (const L of LAWS) cxLawOf[cxSlug(L.id)] = L.id; if (LAW[VC]) cxLawOf[cxSlug(VC)] = VC; }
+function cxRoutes() { for (const L of LAWS.filter(x => x.grp !== 'doce')) cxLawOf[cxSlug(L.id)] = L.id; if (LAW[VC]) cxLawOf[cxSlug(VC)] = VC; }
 async function loadCXI() {
   try { const r = await fetch('cx/index.json'); if (r.ok) { CXI = await r.json(); if (cur) refill(); if (!home.hidden) renderHome(); } } catch (e) {}
 }
@@ -1404,8 +1472,10 @@ $('#cxback').addEventListener('click', () => {
 });
 // clave del artículo en el índice: su etiqueta; en la legislación complementaria, NORMA|etiqueta (labOf)
 const cxXrelK = (L, k) => (CXI && CXI[L.id] && CXI[L.id].x && CXI[L.id].x[k]) || [];
-function cxOwn(L, a) { return (CXI && CXI[L.id] && CXI[L.id].art && CXI[L.id].art[labOf(L, a)]) || []; }
-function cxXrel(L, a) { return cxXrelK(L, labOf(L, a)); }
+// en la lectura por días, los conceptos son los de la norma de origen del artículo
+const cxK = (L, a) => !L.dia ? [L, labOf(L, a)] : LAW[a.a].grp === 'comp' ? [LAW[VC], a.a + '|' + a.l] : [LAW[a.a], a.l];
+function cxOwn(L, a) { const [K, k] = cxK(L, a); return (CXI && CXI[K.id] && CXI[K.id].art && CXI[K.id].art[k]) || []; }
+function cxXrel(L, a) { const [K, k] = cxK(L, a); return cxXrelK(K, k); }
 function cxCount(L, a) { return cxOwn(L, a).length + cxXrel(L, a).length; }
 let cxArt = null;         // artículo desde el que se abrieron los conceptos: {law, lab, y, from}
 function cxArtBack() {
@@ -1414,7 +1484,7 @@ function cxArtBack() {
   if (i < 0) { cxArt = null; return false; }
   pendingY = cxArt.y || 0; cxRet = null;
   cxRestoreY(cxArt.law, cxArt.lab, cxArt.y || 0);
-  location.hash = '#' + slugOf(ownL(L, L.arts[i]), L.arts[i]);
+  location.hash = '#' + hashOf(L, L.arts[i]);
   return true;
 }
 // Restaura la posición de lectura cuando el lector ya está pintado (el cambio de vista puede reiniciarla).
@@ -1442,27 +1512,219 @@ function cxFromArt() {
   const L = LAW[cur.law], a = L.arts[cur.i], ids = cxOwn(L, a), xs = cxXrel(L, a);
   cxRet = null;
   cxArt = { law: L.id, lab: labOf(L, a), y: Math.round(slots[1].scrollTop) };
-  if (ids.length === 1 && !xs.length) { cxGo(L.id, ids[0]); return; }
-  const own = ids.map(id => '<button class="row" data-cxpick="' + esc(L.id + '|' + id) + '"><span class="n">' + ICX.cx + '</span><span class="t">' + esc((CXI[L.id].t || {})[id] || id) + '</span><span class="s"></span></button>').join('');
-  const oth = xs.map(x => { const [lw, id] = x.m.split('/'); return '<button class="row xrel" data-cxpick="' + esc(lw + '|' + id) + '"><span class="n cx-lb">' + esc(LAW[lw] ? LAW[lw].sig : lw) + '</span><span class="t">' + esc((CXI[L.id].xt || {})[x.m] || id) + '<small>' + esc(x.f) + '</small></span><span class="s"></span></button>'; }).join('');
+  const K = cxK(L, a)[0];
+  if (ids.length === 1 && !xs.length) { cxGo(K.id, ids[0]); return; }
+  const own = ids.map(id => '<button class="row" data-cxpick="' + esc(K.id + '|' + id) + '"><span class="n">' + ICX.cx + '</span><span class="t">' + esc(((CXI[K.id] || {}).t || {})[id] || id) + '</span><span class="s"></span></button>').join('');
+  const oth = xs.map(x => { const [lw, id] = x.m.split('/'); return '<button class="row xrel" data-cxpick="' + esc(lw + '|' + id) + '"><span class="n cx-lb">' + esc(LAW[lw] ? LAW[lw].sig : lw) + '</span><span class="t">' + esc(((CXI[K.id] || {}).xt || {})[x.m] || id) + '<small>' + esc(x.f) + '</small></span><span class="s"></span></button>'; }).join('');
   openSheet(head('Conceptos del art. ' + esc(a.l) + ' ' + esc(ownL(L, a).sig), 'Materiales que desarrollan este artículo') + '<div class="list">' +
-    (own ? '<h3 class="cx-sh">De ' + esc(L.virt ? 'la legislación complementaria' : L.sig) + '</h3>' + own : '') +
+    (own ? '<h3 class="cx-sh">De ' + esc(L.dia ? K.sig : L.virt ? 'la legislación complementaria' : L.sig) + '</h3>' + own : '') +
     (oth ? '<h3 class="cx-sh xo">Relacionados de otras normas</h3>' + oth : '') + '</div>');
 }
 shc.addEventListener('click', e => { const b = e.target.closest('[data-cxpick]'); if (!b) return; const [lw, id] = b.dataset.cxpick.split('|'); closeSheet(); cxGo(lw, id); });
+
+const $$ = s => [...D.querySelectorAll(s)];
+/* ---------- 12 días: organización por jornadas (usa el mismo lector que el resto de la app) ---------- */
+let DOCE = null;
+const D12 = { done: st.get('doce.done', {}), resp: st.get('doce.resp', {}) };
+const diav = $('#dia'), diam = $('#diam'), diat = $('#diat');
+const DINI = [2026, 11, 28];   // lunes 28/12/2026: primer día de la primera vuelta
+const DTABS = [['art', 'Artículos'], ['conc', 'Ley ↔ Reglamento'], ['temas', 'Temas'], ['test', 'Test'], ['sup', 'Supuestos'], ['rep', 'Repaso']];
+let diaCur = null, diaArm = 0;
+const hashOf = (L, a) => (L.dia ? 'd' + L.dia + '-' : '') + slugOf(ownL(L, a), a);
+async function loadDoce() {
+  try { const r = await fetch('doce.json'); return r.ok ? await r.json() : null; }
+  catch (e) { console.warn('Organización de 12 días no disponible', e); return null; }
+}
+// llegada la fecha de entrada en vigor, la redacción nueva pasa a ser el texto principal y la anterior queda al final
+function cambiaDe(a) {
+  if (!a.nueva) return;
+  const n = new Date(), hoy = '' + n.getFullYear() + String(n.getMonth() + 1).padStart(2, '0') + String(n.getDate()).padStart(2, '0');
+  if (hoy < a.nueva.desde) return;
+  a.antes = { hasta: a.nueva.desde, b: a.b };
+  a.b = a.nueva.b; a.t = a.nueva.t; a.fv = a.nueva.desde; delete a.nueva;
+}
+function buildDoce(d) {
+  if (!d) return;
+  DOCE = d;
+  for (const r of d.extra) {
+    if (r.k === 'law') { const L = Object.assign({}, r, { arts: [] }); LAWS.push(L); LAW[r.id] = L; }
+    else { cambiaDe(r); const L = LAW[r.a]; r.i = L.arts.length; L.arts.push(r); const s = slugify(L.sig + '-' + r.l); if (!SLUG[s]) SLUG[s] = [L.id, r.i]; }
+  }
+  const art = (law, lab) => { const L = LAW[law], i = L ? L.arts.findIndex(a => a.l === lab) : -1; if (i < 0) console.warn('12 días: falta ' + law + ' ' + lab); return i < 0 ? null : L.arts[i]; };
+  for (const x of d.dias) {
+    if (!x.bloques) continue;
+    const V = { k: 'law', id: 'D' + x.n, dia: x.n, virt: 1, grp: 'doce', sig: 'Día ' + x.n, short: x.fin, ref: x.fin, title: 'Día ' + x.n + ' · ' + x.fin, h: [], arts: [], upd: d.ver, boe: '' };
+    const seen = new Set();
+    for (const b of x.bloques) for (const g of b.tramos) for (const [law, lab] of g[2]) {
+      const a = art(law, lab);
+      if (!a || seen.has(a)) continue;
+      seen.add(a); SLUG['d' + x.n + '-' + slugOf(LAW[a.a], a)] = [V.id, V.arts.length]; V.arts.push(a);
+    }
+    LAW[V.id] = V;
+  }
+  renderDoceHome();
+}
+/* calendario: vueltas de 14 días desde el lunes 28/12/2026 */
+const dnum = () => { const n = new Date(); return Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(...DINI)) / 864e5); };
+const dvuelta = () => Math.max(0, Math.floor(dnum() / 14));
+const dhoy = () => dnum() < 0 ? 0 : (dnum() % 14) + 1;
+const dfecha = (v, n) => new Date(Date.UTC(...DINI) + (v * 14 + n - 1) * 864e5).toLocaleDateString('es-ES', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
+const tramoTxt = g => g[0] + ' ' + g[1].replace(/,/g, ', ');
+const dkey = n => (dvuelta() + 1) + '-' + n;
+function setTab(t) {
+  st.set('htab', t);
+  home.classList.toggle('t12', t === 'doce');
+  $$('.htabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+}
+function renderDoceHome() {
+  if (!DOCE) return;
+  const v = dvuelta(), hoy = dhoy();
+  $('#dhead').textContent = (v + 1) + '.ª vuelta' + (hoy ? ' · hoy es el día ' + hoy : ' · empieza el ' + dfecha(0, 1));
+  $('#dlist').innerHTML = DOCE.dias.map(x => {
+    const sub = x.libre ? 'Práctica opcional: test y supuestos' : x.bloques.slice(0, 3).map(b => b.tramos.filter(g => !g[1].startsWith('DA')).map(tramoTxt).join(' · ')).join(' · ');
+    return '<button class="d-card' + (x.n === hoy ? ' hoy' : '') + (x.libre ? ' libre' : '') + '" data-dia="' + x.n + '"><span>' + x.n + '</span><div><b>' + esc(x.libre ? x.titulo : x.fin) + '</b><i>' + esc(dfecha(v, x.n) + ' · ' + sub) + '</i></div><em>' + (D12.done[dkey(x.n)] ? '✓ Hecho' : x.n === hoy ? 'Hoy' : '') + '</em></button>';
+  }).join('');
+}
+const artBtn = (x, law, lab) => '<button data-ga="' + x.n + '|' + esc(law + '|' + lab) + '">' + esc(lab) + '</button>';
+function refGroups(x, list) {
+  const by = [];
+  for (const [law, lab] of list) { const s = LAW[law].sig; let g = by.find(z => z[0] === s); if (!g) by.push(g = [s, []]); g[1].push(artBtn(x, law, lab)); }
+  return by.map(([s, b]) => '<div class="dref"><span>' + esc(s) + '</span>' + b.join('') + '</div>').join('');
+}
+function dArt(x) {
+  const V = LAW['D' + x.n];
+  const li = pos[V.id] != null ? findLab(V, pos[V.id]) : -1;
+  let h = '<button class="dbtn" data-read="' + x.n + '">' + (li > 0 ? 'Seguir leyendo · ' + esc(ownL(V, V.arts[li]).sig + ' ' + V.arts[li].l) : 'Empezar a leer (' + V.arts.length + ' artículos)') + '</button>';
+  for (const b of x.bloques) {
+    h += '<h3>' + esc(b.n) + (b.min ? '<small>' + b.min + ' minutos</small>' : '') + '</h3>';
+    for (const g of b.tramos) {
+      const rows = g[2].map(([law, lab]) => { const L = LAW[law], a = L.arts.find(z => z.l === lab); return rowH(L, a, false).replace('data-go="', 'data-ga="' + x.n + '|' + esc(law + '|' + lab) + '" data-x="'); }).join('');
+      h += '<details class="dgr"><summary>' + esc(tramoTxt(g)) + '<small>' + g[2].length + ' art.</small></summary><div class="rows">' + rows + '</div></details>';
+    }
+  }
+  return h;
+}
+function dConc(x) {
+  return '<p class="cx-intro">De la ley al reglamento. Toca un número para leer el artículo.</p>' + x.conc.map(c =>
+    '<div class="dbox"><b>' + esc(c.izq + (c.der ? ' ↔ ' + c.der : '')) + '</b><p>' + esc(c.nota) + '</p>' + refGroups(x, c.izqA.concat(c.derA)) + '</div>').join('');
+}
+function dTemas(x) {
+  const t = c => '<div class="dbox"><b>' + esc(c.c + ' · ' + c.t) + '</b><small>Bloque ' + c.b + ' · temario pág. ' + c.p + (c.e ? ' · esquema pág. ' + c.e : '') + '</small></div>';
+  return '<p class="cx-intro">Ábrelos en tus PDF de los tres bloques, en la página indicada.</p><h3>Temas de la jornada</h3>' + x.temas.ley.map(t).join('') +
+    '<h3>Otras materias<small>15 minutos</small></h3><p>' + esc(x.temas.otras) + '</p>' + x.temas.otrasT.map(t).join('') + (x.temas.nota ? '<p class="cx-intro">' + esc(x.temas.nota) + '</p>' : '');
+}
+const qkey = (x, q) => dkey(x.n) + ':' + q.y + '-' + q.n;
+function dScore(x) {
+  let ok = 0, ko = 0;
+  for (const q of x.test) { const r = D12.resp[qkey(x, q)]; if (r != null && q.ok) { if ('ABCD'[r] === q.ok) ok++; else ko++; } }
+  const total = x.test.filter(q => q.ok).length;
+  return '<span>Aciertos ' + ok + ' · Errores ' + ko + ' · Sin contestar ' + (total - ok - ko) + '</span><b>Netas ' + (ok - ko / 4).toLocaleString('es-ES', { maximumFractionDigits: 2 }) + '</b>';
+}
+function qH(x, q, k) {
+  const r = D12.resp[qkey(x, q)];
+  return '<div class="dbox dq" data-qi="' + k + '"><b>' + (k + 1) + '. ' + esc(q.s) + '</b>' + q.o.map((o, i) =>
+    '<button class="opt' + (r == null || !q.ok ? '' : 'ABCD'[i] === q.ok ? ' ok' : i === r ? ' ko' : '') + '" data-op="' + i + '"><b>' + 'ABCD'[i] + '</b><span>' + esc(o) + '</span></button>').join('') +
+    '<small>OEP ' + q.y + ', primer ejercicio, modelo A, n.º ' + q.n + (q.ok ? '' : ' · sin respuesta válida en la plantilla') + '</small></div>';
+}
+function dTest(x) {
+  return '<p class="cx-intro">Preguntas oficiales. La respuesta es la de la plantilla de su convocatoria; si la norma ha cambiado después, manda el texto vigente.</p><div class="dmark" id="dmark">' + dScore(x) + '</div>' +
+    x.test.map((q, k) => qH(x, q, k)).join('') + '<button class="dbtn sec" data-clear="1">Borrar mis respuestas de este test</button>';
+}
+function dSup(x) {
+  const ps = a => a.map(p => p.pre ? '<pre>' + esc(p.pre) + '</pre>' : '<p>' + esc(p) + '</p>').join('');
+  return '<p class="cx-intro">Supuestos oficiales del segundo ejercicio. No hay solución oficial publicada en la app: redáctala citando artículos.' + (x.tarea ? ' <b>Foco de hoy: ' + esc(x.tarea) + '</b>' : '') + '</p>' +
+    x.sup.map(s => '<div class="dbox dsup"><b>OEP ' + s.y + ' · Supuesto ' + s.s + '</b><details' + (x.sup.length === 1 ? ' open' : '') + '><summary>Enunciado</summary>' + ps(DOCE.sup[s.y + '-' + s.s]) + '</details>' +
+      s.pregs.map(q => '<div class="dpre"><b>Pregunta ' + q.n + '</b>' + ps(q.t) + '</div>').join('') + '</div>').join('');
+}
+const RUTINA = [['0:00-0:20', 'Recuerdo sin mirar (3 dudas)'], ['0:20-1:15', 'Tributario I: LGT y reglamento'], ['1:20-2:15', 'Tributario II'], ['2:20-3:20', 'IVA o IRPF, con un ejemplo'], ['3:25-4:05', 'Constitución o Ley 39'], ['4:10-4:25', 'Otras materias'], ['4:25-4:45', '6 preguntas test en 7 minutos y corregir'], ['4:45-5:00', 'Práctica escrita']];
+function dRep(x) {
+  const dias = x.repaso.d.split(' ').map(s => [parseInt(s, 10), s.endsWith('*')]);
+  return '<h3>Antes de empezar<small>Recupera sin mirar</small></h3><div class="dbox"><b>' + esc(x.repaso.q) + '</b></div><h3>Días que toca repasar</h3><div class="dref">' +
+    dias.map(([n, ant]) => '<button data-go-dia="' + n + '">Día ' + n + (ant ? ' (vuelta anterior)' : '') + '</button>').join('') +
+    '</div><p class="cx-intro" style="margin-top:12px">Las preguntas falladas se repiten a los 2, 4 y 8 días.</p><h3>Jornada de 5 horas</h3><div class="dbox"><table class="dtab">' +
+    RUTINA.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table></div>';
+}
+const DRENDER = { art: dArt, conc: dConc, temas: dTemas, test: dTest, sup: dSup, rep: dRep };
+const diaScroll = {};
+function openDia(n, tab) {
+  const x = DOCE && DOCE.dias[n - 1];
+  if (!x) { showHome(); return; }
+  const tabs = x.libre ? DTABS.filter(t => t[0] === 'test' || t[0] === 'sup') : DTABS;
+  if (!tabs.some(t => t[0] === tab)) tab = tabs[0][0];
+  if (diaCur && !diav.hidden) diaScroll[diaCur] = diam.scrollTop;
+  closeSheet();
+  setTab('doce');
+  home.hidden = true; reader.hidden = true; cur = null; cxv.hidden = true; cxCur = null; cxRet = null; cxArt = null; cxRetBtn();
+  diav.hidden = false; diaCur = n + '/' + tab;
+  $('#diat1').textContent = 'Día ' + n + (x.libre ? ' · domingo libre' : ' · ' + x.fin);
+  $('#diat2').textContent = dfecha(dvuelta(), n) + ' · ' + (dvuelta() + 1) + '.ª vuelta';
+  diat.innerHTML = tabs.map(t => '<button role="tab" data-dt="' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '</button>').join('');
+  const done = !!D12.done[dkey(n)];
+  diam.innerHTML = '<div class="dw">' + (x.libre ? '<p class="cx-intro">' + esc(x.texto) + '</p>' : '') + DRENDER[tab](x) +
+    (tab === 'art' || x.libre ? '<button class="dbtn sec" data-done="1" aria-pressed="' + done + '">' + (done ? '✓ Día hecho (toca para desmarcar)' : 'Marcar el día como hecho') + '</button>' : '') + '</div>';
+  diam.scrollTop = diaScroll[diaCur] || 0;
+  const on = diat.querySelector('[aria-selected=true]');
+  if (on) diat.scrollLeft = on.offsetLeft - diat.clientWidth / 2 + on.clientWidth / 2;
+}
+const diaGo = (n, tab) => { location.hash = '#dia-' + n + (tab ? '/' + tab : ''); };
+diat.addEventListener('click', e => {   // cambiar de pestaña no añade pasos al botón «atrás»
+  const b = e.target.closest('[data-dt]');
+  if (!b) return;
+  const n = +diaCur.split('/')[0];
+  try { history.replaceState(history.state, '', '#dia-' + n + '/' + b.dataset.dt); } catch (err) {}
+  openDia(n, b.dataset.dt);
+});
+function openDiaArt(n, law, lab) {
+  const V = LAW['D' + n];
+  if (V && findLab(V, law + '|' + lab) >= 0) openLaw(V.id, law + '|' + lab);
+  else openLaw(law, lab);
+}
+diam.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const n = +diaCur.split('/')[0], x = DOCE.dias[n - 1];
+  diaScroll[diaCur] = diam.scrollTop;
+  if (b.dataset.ga) { const [d, law, lab] = b.dataset.ga.split('|'); openDiaArt(+d, law, lab); }
+  else if (b.dataset.read) { const V = LAW['D' + b.dataset.read]; openLaw(V.id, pos[V.id] != null && findLab(V, pos[V.id]) >= 0 ? pos[V.id] : labOf(V, V.arts[0])); }
+  else if (b.dataset.goDia) diaGo(+b.dataset.goDia);
+  else if (b.dataset.done) { if (D12.done[dkey(n)]) delete D12.done[dkey(n)]; else D12.done[dkey(n)] = 1; st.set('doce.done', D12.done); openDia(n, diaCur.split('/')[1]); renderDoceHome(); }
+  else if (b.dataset.op != null) {
+    const box = b.closest('[data-qi]'), k = +box.dataset.qi, q = x.test[k];
+    if (!q.ok || D12.resp[qkey(x, q)] != null) return;
+    D12.resp[qkey(x, q)] = +b.dataset.op; st.set('doce.resp', D12.resp);
+    box.outerHTML = qH(x, q, k); $('#dmark').innerHTML = dScore(x);
+  } else if (b.dataset.clear) {
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Toca otra vez para borrarlas'; clearTimeout(diaArm); diaArm = setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = 'Borrar mis respuestas de este test'; } }, 4000); return; }
+    for (const q of x.test) delete D12.resp[qkey(x, q)];
+    st.set('doce.resp', D12.resp); diaScroll[diaCur] = 0; openDia(n, 'test');
+  }
+});
+$('#diaback').addEventListener('click', () => { diaCur = null; setTab('doce'); toHome(); });
+$('#dlist').addEventListener('click', e => { const b = e.target.closest('[data-dia]'); if (b) { delete diaScroll[b.dataset.dia + '/art']; diaGo(+b.dataset.dia); } });
+$$('.htabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+setTab(st.get('htab', 'leyes'));
+function openIndexDia(id) {
+  const V = LAW[id], curI = cur && cur.law === id ? cur.i : -1;
+  openSheet(head(esc(V.title), V.arts.length + ' artículos de la jornada') + '<div class="list" id="ilist">' +
+    V.arts.map((a, i) => rowH(LAW[a.a], a, i === curI).replace('data-go="' + esc(a.a) + '|' + a.i + '"', 'data-go="' + id + '|' + i + '"').replace('<span class="n">', '<span class="n">' + esc(LAW[a.a].sig) + ' ')).join('') + '</div>');
+  const list = $('#ilist'), c = list.querySelector('.row.cur');
+  if (c) list.scrollTop = Math.max(0, c.offsetTop - list.clientHeight / 2 + 30);
+}
 
 /* ---------- rutas: #ce-14, #lgt-29-bis… ---------- */
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const cm = h.match(/^(cx-[a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
-  if (cm && cxLawOf[cm[1]]) { openCx(cxLawOf[cm[1]], cm[2] || null); cxRetBtn(); return; }
+  if (cm && cxLawOf[cm[1]]) { diav.hidden = true; openCx(cxLawOf[cm[1]], cm[2] || null); cxRetBtn(); return; }
+  const dm = h.match(/^dia-(\d+)(?:\/([a-z]+))?$/);
+  if (dm) { openDia(+dm[1], dm[2]); return; }
   const t = SLUG[h];
   if (t) {
     if (reader.hidden || !cur || cur.law !== t[0] || cur.i !== t[1]) openReader(t[0], t[1], pendingY || cxArtY(t));
     pendingY = 0;
     return;
   }
-  if (!home.hidden && reader.hidden) return;
+  if (!home.hidden && reader.hidden && diav.hidden) return;
   showHome();
 }
 addEventListener('hashchange', route);
@@ -1738,13 +2000,14 @@ shc.addEventListener('change', e => {
 });
 $('#plan').addEventListener('click', () => openPlan(false));
 
-Promise.all([loadData(), loadComp()]).then(([recs, comp]) => {
+Promise.all([loadData(), loadComp(), loadDoce()]).then(([recs, comp, doce]) => {
   setup(recs);
   try { setup(comp.filter(r => r.k !== 'law' || r.grp)); buildComp(); } catch (e) { console.warn('Legislación complementaria ignorada', e); }
+  try { buildDoce(doce); } catch (e) { console.warn('Organización de 12 días ignorada', e); }
   $('#load').hidden = true;
   loadHL(); cxRoutes(); loadCXI();
   const h0 = decodeURIComponent(location.hash.slice(1));
-  if (SLUG[h0] || /^cx-/.test(h0)) route(); else showHome();
+  if (SLUG[h0] || /^(cx|dia)-/.test(h0)) route(); else showHome();
 }).catch(err => {
   $('#loadmsg').textContent = 'No se ha podido cargar la legislación (' + err.message + '). Recarga la página.';
 });

@@ -9,6 +9,8 @@ Contenido
 - hl-data.json, hl-comp.json  subrayado estratégico (se aplica solo si el texto del artículo coincide).
 - cx/ ................... «Conceptos importantes»: esquemas, tablas, flujos y ejemplos
                           (7 normas principales + legislación complementaria).
+- doce.json ............. pestaña «12 días»: organización de 14 días (12 de estudio y 2 domingos), artículos
+                          que solo se estudian ahí (BOE), preguntas test, supuestos y repaso.
 - img/ .................. imágenes oficiales del BOE (fórmula del art. 95 ter.3.b de la Ley del IRPF).
 - manifest.webmanifest, icons/  nombre e iconos de la app instalada.
 - sw.js ................. funcionamiento sin conexión.
@@ -26,9 +28,10 @@ Instalar en el móvil
 Abre esa dirección en Chrome > menú ⋮ > «Instalar aplicación» (o «Añadir a pantalla de inicio»).
 
 Actualizar
-Cuando cambie cualquier archivo, sube la versión en sw.js (por ejemplo mileg-v6 -> mileg-v7).
+Cuando cambie cualquier archivo, sube la versión en sw.js (por ejemplo mileg-v7 -> mileg-v8).
 El móvil descarga la nueva versión al abrir la app con conexión; a veces hace falta cerrarla y abrirla
 una segunda vez.
 
 Versión anterior
 La versión publicada hasta el 24/12/2026 se conserva en la rama «copia-version-2026-12-18».
+La versión anterior a la pestaña «12 días» está en la rama «copia-version-2026-12-28».
