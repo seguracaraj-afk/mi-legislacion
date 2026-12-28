@@ -99,7 +99,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .srcq.srcn{margin-top:.6em;border-top:0;padding-top:0}
 </style>
 <style>
-/* ---------- 12 días ---------- */
+/* ---------- plan de 14 días ---------- */
 .htabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px;margin:12px 0 6px;box-shadow:var(--sh)}
 .htabs button{flex:1;min-height:46px;border-radius:12px;font-size:16px;font-weight:500;color:var(--ink2)}
 .htabs button[aria-selected=true]{background:var(--nv);color:#fff;font-weight:600}
@@ -190,7 +190,7 @@ details.dgr .rows{border-top:1px solid var(--line);padding:2px 6px}
       <div><h1>Mi Legislación</h1><p class="hs" id="hsub"></p></div>
       <button class="ib" id="hset" aria-label="Ajustes de lectura">Aa</button>
     </div>
-    <div class="htabs" role="tablist"><button role="tab" data-tab="leyes">Leyes</button><button role="tab" data-tab="doce">12 días</button></div>
+    <div class="htabs" role="tablist"><button role="tab" data-tab="leyes">Leyes</button><button role="tab" data-tab="doce">14 días</button></div>
     <button id="cont" hidden></button>
     <div class="grid" id="grid"></div>
     <section id="comp" hidden aria-label="Legislación complementaria"></section>
@@ -1481,7 +1481,7 @@ function cxFromArt() {
 shc.addEventListener('click', e => { const b = e.target.closest('[data-cxpick]'); if (!b) return; const [lw, id] = b.dataset.cxpick.split('|'); closeSheet(); cxGo(lw, id); });
 
 const $$ = s => [...D.querySelectorAll(s)];
-/* ---------- 12 días: organización por jornadas (usa el mismo lector que el resto de la app) ---------- */
+/* ---------- plan de 14 días: organización por jornadas (usa el mismo lector que el resto de la app) ---------- */
 let DOCE = null;
 const D12 = { done: st.get('doce.done', {}), resp: st.get('doce.resp', {}) };
 const diav = $('#dia'), diam = $('#diam'), diat = $('#diat');
@@ -1496,7 +1496,7 @@ async function loadDoce() {
     const d = await r.json();
     try { const t = await fetch('tests.json'); d.tests = t.ok ? await t.json() : {}; } catch (e) { d.tests = {}; }
     return d;
-  } catch (e) { console.warn('Organización de 12 días no disponible', e); return null; }
+  } catch (e) { console.warn('Plan de 14 días no disponible', e); return null; }
 }
 // llegada la fecha de entrada en vigor, la redacción nueva pasa a ser el texto principal y la anterior queda al final
 function cambiaDe(a) {
@@ -1513,7 +1513,7 @@ function buildDoce(d) {
     if (r.k === 'law') { const L = Object.assign({}, r, { arts: [] }); LAWS.push(L); LAW[r.id] = L; }
     else { cambiaDe(r); const L = LAW[r.a]; r.i = L.arts.length; L.arts.push(r); const s = slugify(L.sig + '-' + r.l); if (!SLUG[s]) SLUG[s] = [L.id, r.i]; }
   }
-  const art = (law, lab) => { const L = LAW[law], i = L ? L.arts.findIndex(a => a.l === lab) : -1; if (i < 0) console.warn('12 días: falta ' + law + ' ' + lab); return i < 0 ? null : L.arts[i]; };
+  const art = (law, lab) => { const L = LAW[law], i = L ? L.arts.findIndex(a => a.l === lab) : -1; if (i < 0) console.warn('Plan de 14 días: falta ' + law + ' ' + lab); return i < 0 ? null : L.arts[i]; };
   // las complementarias de «Leyes» con redacción futura cambian también al llegar su fecha
   for (const L of LAWS) if (L.grp === 'comp') L.arts.forEach(cambiaDe);
   for (const x of d.dias) {
@@ -1560,6 +1560,9 @@ function dArt(x) {
   const V = LAW['D' + x.n];
   const li = pos[V.id] != null ? findLab(V, pos[V.id]) : -1;
   let h = '<button class="dbtn" data-read="' + x.n + '">' + (li > 0 ? 'Seguir leyendo · ' + esc(ownL(V, V.arts[li]).sig + ' ' + V.arts[li].l) : 'Empezar a leer (' + V.arts.length + ' artículos)') + '</button>';
+  if (x.plan) h += '<h3>Orden de estudio<small>55 · 55 · 60 · 40 · 15 min</small></h3>' + x.plan.orden.map(o =>
+    '<div class="dbox"><b>' + esc(o.ref) + '</b><small>' + o.min + ' min · ' + esc(o.b) + '</small><p>' + esc(o.txt) + '</p></div>').join('') +
+    '<div class="dbox"><b>' + esc(x.temas.otras) + '</b><small>15 min · Otros temas</small><p>' + esc(x.temas.txt) + '</p></div>';
   for (const b of x.bloques) {
     h += '<h3>' + esc(b.n) + (b.min ? '<small>' + b.min + ' minutos</small>' : '') + '</h3>';
     for (const g of b.tramos) {
@@ -1576,7 +1579,7 @@ function dConc(x) {
 function dTemas(x) {
   const t = c => '<div class="dbox"><b>' + esc(c.c + ' · ' + c.t) + '</b><small>Bloque ' + c.b + ' · temario pág. ' + c.p + (c.e ? ' · esquema pág. ' + c.e : '') + '</small></div>';
   return '<p class="cx-intro">Ábrelos en tus PDF de los tres bloques, en la página indicada.</p><h3>Temas de la jornada</h3>' + x.temas.ley.map(t).join('') +
-    '<h3>Otras materias<small>15 minutos</small></h3><p>' + esc(x.temas.otras) + '</p>' + x.temas.otrasT.map(t).join('') + (x.temas.nota ? '<p class="cx-intro">' + esc(x.temas.nota) + '</p>' : '');
+    (x.temas.otras || x.temas.otrasT.length ? '<h3>Otras materias<small>15 minutos</small></h3><p>' + esc(x.temas.otras) + '</p>' + (x.temas.txt ? '<p class="cx-intro">' + esc(x.temas.txt) + '</p>' : '') + x.temas.otrasT.map(t).join('') : '') + (x.temas.nota ? '<p class="cx-intro">' + esc(x.temas.nota) + '</p>' : '');
 }
 const qkey = (x, q) => dkey(x.n) + ':' + q.y + '-' + q.n;
 function dScore(x) {
@@ -1599,10 +1602,11 @@ const tVieja = s => s.reg !== TREG && !s.fin && s.ids.length === (s.base || []).
 const TD = { ses: st.get('doce.tses', {}), vis: st.get('doce.tvis', {}), fal: st.get('doce.tfal', {}), ult: st.get('doce.tult', {}) };
 const tSave = () => { st.set('doce.tses', TD.ses); st.set('doce.tvis', TD.vis); st.set('doce.tfal', TD.fal); st.set('doce.tult', TD.ult); };
 const tPool = n => (DOCE.tests && DOCE.tests[n]) || [];
+const tTodas = () => new Map(Object.values(DOCE.tests || {}).flat().map(q => [q.id, q]));
 const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // modo: sin indicar = preguntas de la vuelta; 'reset' = las mismas sin respuestas; 'falladas' = solo las falladas
 function tNueva(n, modo) {
-  const pool = tPool(n), prev = TD.ses[n], by = new Map(pool.map(q => [q.id, q]));
+  const pool = tPool(n), prev = TD.ses[n], by = tTodas();
   const base = prev && prev.base && prev.base.every(id => by.has(id)) ? prev.base : null;
   const misma = modo === 'reset' && base && prev.reg === TREG; // repetir las mismas solo si se eligieron con la regla actual
   let p;
@@ -1623,7 +1627,9 @@ function tNueva(n, modo) {
 function tSes(n) {
   const s = TD.ses[n];
   if (!s) return null;
-  const by = new Map(tPool(n).map(q => [q.id, q]));
+  // una sesión ya empezada se conserva aunque alguna pregunta haya pasado a otro día; una sin contestar se rehace
+  const empezada = s.fin || s.r.some(r => r != null);
+  const by = empezada ? tTodas() : new Map(tPool(n).map(q => [q.id, q]));
   if (!s.ids.every(id => by.has(id))) { delete TD.ses[n]; return null; }
   return { s, q: s.ids.map(id => by.get(id)) };
 }
@@ -1710,7 +1716,13 @@ function tFin(n, o) {
 function dTest(x) {
   if (x.libre) return dOficiales(x);
   // con test del día, solo ese; los días que aún no lo tienen conservan las preguntas de examen
-  return dDia(x) + (tPool(x.n).length ? '' : dOficiales(x));
+  return dSeis(x) + dDia(x) + (tPool(x.n).length ? '' : dOficiales(x));
+}
+// las 6 oficiales que señala el plan para la primera vuelta: se contestan aparte del banco de 80
+function dSeis(x) {
+  if (!x.plan) return '';
+  return '<h3>Las 6 de tu plan<small>7 min · 13 para corregir</small></h3><details class="dbox dsup"><summary>Ver las 6 preguntas oficiales</summary><p class="cx-intro">Respuesta según la plantilla de su convocatoria; si la norma ha cambiado después, manda el texto vigente. Son alternativa al banco: elige estas o seis del test de abajo.</p><div data-six="1">' +
+    x.plan.six.map((q, k) => qH(x, q, k)).join('') + '</div></details><h3>Banco completo del día</h3>';
 }
 function dOficiales(x) {
   return '<p class="cx-intro">Preguntas oficiales. La respuesta es la de la plantilla de su convocatoria; si la norma ha cambiado después, manda el texto vigente.</p><div class="dmark" id="dmark">' + dScore(x) + '</div>' +
@@ -1718,11 +1730,11 @@ function dOficiales(x) {
 }
 function dSup(x) {
   const ps = a => a.map(p => p.pre ? '<pre>' + esc(p.pre) + '</pre>' : '<p>' + esc(p) + '</p>').join('');
-  return '<p class="cx-intro">Supuestos oficiales del segundo ejercicio. No hay solución oficial publicada en la app: redáctala citando artículos.' + (x.tarea ? ' <b>Foco de hoy: ' + esc(x.tarea) + '</b>' : '') + '</p>' +
-    x.sup.map(s => '<div class="dbox dsup"><b>OEP ' + s.y + ' · Supuesto ' + s.s + '</b><details' + (x.sup.length === 1 ? ' open' : '') + '><summary>Enunciado</summary>' + ps(DOCE.sup[s.y + '-' + s.s]) + '</details>' +
+  return '<p class="cx-intro">Práctica escrita: 15 minutos, un apartado. Son supuestos oficiales del segundo ejercicio. No hay solución oficial publicada en la app: redáctala citando artículos.</p>' +
+    x.sup.map(s => '<div class="dbox dsup"><b>OEP ' + s.y + ' · Supuesto ' + s.s + ' · P' + s.pregs.map(q => q.n).join(', ') + '</b>' + (s.usos || []).map(u => '<p><strong>' + esc(u[0]) + ':</strong> ' + esc(u[1]) + '</p>').join('') + '<details' + (x.sup.length === 1 ? ' open' : '') + '><summary>Enunciado</summary>' + ps(DOCE.sup[s.y + '-' + s.s]) + '</details>' +
       s.pregs.map(q => '<div class="dpre"><b>Pregunta ' + q.n + '</b>' + ps(q.t) + '</div>').join('') + '</div>').join('');
 }
-const RUTINA = [['0:00-0:20', 'Recuerdo sin mirar (3 dudas)'], ['0:20-1:15', 'Tributario I: LGT / REGLAMENTOS'], ['1:20-2:15', 'Tributario II'], ['2:20-3:20', 'IVA o IRPF, con un ejemplo'], ['3:25-4:05', 'Constitución o LEY 39'], ['4:10-4:25', 'Otras materias'], ['4:25-4:45', '6 preguntas test en 7 minutos y corregir'], ['4:45-5:00', 'Práctica escrita']];
+const RUTINA = [['0:00-0:20', 'Recuerdo sin mirar (3 dudas)'], ['0:20-1:15', 'Tributario I: LGT / REGLAMENTOS'], ['1:20-2:15', 'Tributario II'], ['2:20-3:20', 'IVA o IRPF, con un ejemplo'], ['3:25-4:05', 'Constitución o LEY 39'], ['4:10-4:25', 'Otras materias'], ['4:25-4:45', '6 preguntas de test en 7 min y corregir 13 min'], ['4:45-5:00', 'Práctica escrita']];
 // los días que dan 20 minutos más a impuestos cambian dos franjas del horario
 function rutina(x) {
   const imp = x.bloques.find(b => b.n === 'IRPF / IVA');
@@ -1731,9 +1743,9 @@ function rutina(x) {
 }
 function dRep(x) {
   const dias = x.repaso.d.split(' ').map(s => [parseInt(s, 10), s.endsWith('*')]);
-  return '<h3>Antes de empezar<small>Recupera sin mirar</small></h3><div class="dbox"><b>' + esc(x.repaso.q) + '</b></div><h3>Días que toca repasar</h3><div class="dref">' +
+  return '<h3>Antes de empezar<small>Recupera sin mirar</small></h3><div class="dbox dsup"><b>' + esc(x.repaso.q) + '</b>' + (x.repaso.clave ? '<details><summary>Comprobar la respuesta</summary><p><strong>' + esc(x.repaso.clave.ref) + '.</strong> ' + esc(x.repaso.clave.txt) + '</p></details>' : '') + '</div><h3>Días que toca repasar</h3><div class="dref">' +
     dias.map(([n, ant]) => '<button data-go-dia="' + n + '">Día ' + n + (ant ? ' (vuelta anterior)' : '') + '</button>').join('') +
-    '</div><p class="cx-intro" style="margin-top:12px">Las preguntas falladas se repiten a los 2, 4 y 8 días.</p><h3>Jornada de 5 horas</h3><div class="dbox"><table class="dtab">' +
+    '</div><p class="cx-intro" style="margin-top:12px">Repasa una duda de cada tema a los 1, 3 y 7 días. Las preguntas falladas se repiten a los 2, 4 y 8 días.</p><h3>Jornada de 5 horas</h3><div class="dbox"><table class="dtab">' +
     rutina(x).map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table></div>';
 }
 const DRENDER = { art: dArt, conc: dConc, temas: dTemas, test: dTest, sup: dSup, rep: dRep };
@@ -1784,10 +1796,10 @@ diam.addEventListener('click', e => {
   else if (b.dataset.goDia) diaGo(+b.dataset.goDia);
   else if (b.dataset.done) { if (D12.done[dkey(n)]) delete D12.done[dkey(n)]; else D12.done[dkey(n)] = 1; st.set('doce.done', D12.done); openDia(n, diaCur.split('/')[1]); renderDoceHome(); }
   else if (b.dataset.op != null) {
-    const box = b.closest('[data-qi]'), k = +box.dataset.qi, q = x.test[k];
+    const box = b.closest('[data-qi]'), k = +box.dataset.qi, seis = !!box.closest('[data-six]'), q = (seis ? x.plan.six : x.test)[k];
     if (!q.ok || D12.resp[qkey(x, q)] != null) return;
     D12.resp[qkey(x, q)] = +b.dataset.op; st.set('doce.resp', D12.resp);
-    box.outerHTML = qH(x, q, k); $('#dmark').innerHTML = dScore(x);
+    box.outerHTML = qH(x, q, k); if (!seis) $('#dmark').innerHTML = dScore(x);
   } else if (b.dataset.clear) {
     if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Toca otra vez para borrarlas'; clearTimeout(diaArm); diaArm = setTimeout(() => { if (b.isConnected) { b.classList.remove('armed'); b.textContent = 'Borrar mis respuestas de este test'; } }, 4000); return; }
     for (const q of x.test) delete D12.resp[qkey(x, q)];
@@ -1840,7 +1852,7 @@ addEventListener('claude:export', e => {
 Promise.all([loadData(), loadComp(), loadDoce()]).then(([recs, comp, doce]) => {
   setup(recs);
   try { setup(comp.filter(r => r.k !== 'law' || r.grp)); buildComp(); } catch (e) { console.warn('Legislación complementaria ignorada', e); }
-  try { buildDoce(doce); } catch (e) { console.warn('Organización de 12 días ignorada', e); }
+  try { buildDoce(doce); } catch (e) { console.warn('Plan de 14 días ignorado', e); }
   $('#load').hidden = true;
   loadHL(); cxRoutes(); loadCXI();
   const h0 = decodeURIComponent(location.hash.slice(1));
