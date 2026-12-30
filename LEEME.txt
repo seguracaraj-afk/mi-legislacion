@@ -7,18 +7,15 @@ Contenido
 - lex-comp.json ......... legislación complementaria (546 artículos de 47 normas: Ley 40/2015, TREBEP,
                           TUE/TFUE, igualdad, Impuesto sobre Sociedades, Código Aduanero de la Unión…).
 - hl-data.json, hl-comp.json  subrayado estratégico (se aplica solo si el texto del artículo coincide).
-- cx/ ................... «Conceptos importantes»: esquemas, tablas, flujos y ejemplos
+- cx/ ................... pestaña «Conceptos»: esquemas, tablas, flujos y ejemplos
                           (7 normas principales + legislación complementaria).
-- doce.json ............. pestaña «12 días»: organización de 14 días (12 de estudio y 2 domingos de simulacro), artículos
-                          que solo se estudian ahí (BOE), preguntas test, supuestos y repaso.
-- tests.json ............ test de cada día de estudio (preguntas oficiales 2021-2025 y de elaboración propia).
 - img/ .................. imágenes oficiales del BOE (fórmula del art. 95 ter.3.b de la Ley del IRPF).
 - manifest.webmanifest, icons/  nombre e iconos de la app instalada.
 - sw.js ................. funcionamiento sin conexión.
 - «Nueva carpeta» ....... copia antigua de una versión anterior; la app no la usa.
 
 Tus datos
-Favoritos, subrayados, progreso y respuestas de test se guardan en el navegador de tu móvil
+Favoritos, subrayados y progreso de estudio se guardan en el navegador de tu móvil
 (localStorage), no en este repositorio. Actualizar la app no los borra.
 
 Publicación (GitHub Pages)
@@ -39,3 +36,7 @@ La versión anterior a la pestaña «12 días» está en la rama «copia-version
 La versión anterior a los retoques (con el plan de audios) está en la rama «copia-antes-retoques-2026-12-28».
 La versión anterior a los ajustes de carga de los días 3, 11, 12 y 13 está en la rama «copia-antes-ajustes-2026-12-28».
 La versión anterior a los test de cada día está en la rama «copia-antes-tests-2026-12-28».
+
+Plan de 14 días (retirado el 30/12/2026)
+La pestaña «14 días» (con sus test, «Examíname», temas y supuestos) está completa en la rama
+«copia-con-14-dias-2026-12-30». Las respuestas y el progreso siguen guardados en el móvil.
